@@ -445,3 +445,7 @@ footer.closing.closing--short { height: auto; min-height: 0; }
   .wpx__tab { flex: none; display: inline-flex; gap: 8px; padding: 9px 14px; border-radius: 999px; }
   .wpx__card .wp-q, .wpx__body { padding: var(--s-4) var(--s-5); }
 }
+
+/* Join us: one line above the job cards */
+.jobs__lede { margin: 0 0 var(--s-5); font-size: var(--t-lead, 18px); }
+.jobs__lede strong { font-weight: 600; }

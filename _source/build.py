@@ -548,12 +548,13 @@ def join():
     html += nav("join.html")
     html += "<main id=\"top\">\n"
     html += page_hero("join-h", "Join the team",
-        "We are hiring for four positions in Human–Building Coordination, a Dutch–Swiss project supported by NWO and SNSF. "
-        "You will study how people and intelligent buildings make decisions together, working with TU Delft, ETH Zurich, EPFL, Empa and BLANCO.",
+        "Four positions are open in Human–Building Coordination, a Dutch–Swiss project funded by NWO and SNSF. "
+        "You'll study how people and intelligent buildings decide together, with TU Delft, ETH Zurich, EPFL, Empa and BLANCO.",
         f"Apply by {DEADLINE} · start March 2027")
     html += f"""  <section class="section flow" id="positions" aria-labelledby="pos-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="pos-h">Four open positions</h2><p>The application deadline is {DEADLINE}, and the project starts in March 2027. Each link opens the full vacancy text.</p></div>
+      <h2 id="pos-h" class="sr-only">Open positions</h2>
+      <p class="jobs__lede">Apply by <strong>{DEADLINE}</strong>. The project starts in March 2027.</p>
       <div class="jobs">{cards}</div>
       <p class="muted" style="margin-top:32px">Questions about a position? Write to <a class="link" href="mailto:{EMAIL}?subject=HBC%20positions">{EMAIL}</a>.</p>
     </div>

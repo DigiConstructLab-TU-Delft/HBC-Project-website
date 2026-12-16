@@ -43,7 +43,7 @@ PEOPLE = {
                          lab="Urban Energy Systems Laboratory", wp=["WP3"],
                          focus="Decision-making for low-carbon, resilient urban energy systems, and data governance."),
     "hunhevicz": dict(name="Jens Hunhevicz", inst="Empa", role="Project partner · Scientist",
-                      lab="Urban Energy Systems Laboratory", wp=[], member=["WP3"],
+                      lab="Urban Energy Systems Laboratory", wp=["WP3"],
                       focus="Blockchain and decentralised data protocols for data governance, performance-based contracts and product passports."),
     "nott": dict(name="Benjamin Nott", inst="BLANCO", role="Project partner · Founder",
                  lab="Villa Oxford LivingLab, Acquarossa", wp=["WP5"],
@@ -97,7 +97,7 @@ WPS = [
                 ("T2.4", "Integration and validation in ZCBS and the LivingLab", 24, 48)],
          dels=[("D2.1", "Cognitive multi-agent architecture and knowledge framework", "M24"), ("D2.2", "StaaS method and sensing framework", "M36"),
                ("D2.3", "Recommender system for agent proposals", "M36"), ("D2.4", "Integrated twin for sensing, reasoning and action", "M48")]),
-    dict(id="wp3", n="WP3", name="Decision Making", leads=["hall", "mavromatidis"],
+    dict(id="wp3", n="WP3", name="Decision Making", leads=["hall", "mavromatidis", "hunhevicz"],
          short="A deliberation engine where people and agents propose, object and agree, with a record of why.",
          abstract=("WP3 builds the engine that coordinates agents across operational, preference and governance decisions "
                    "without a centralised Building Management System. Every agent, human or machine, can submit proposals, objections, "

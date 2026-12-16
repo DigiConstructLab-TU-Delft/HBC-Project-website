@@ -690,7 +690,7 @@ def team():
                       f'<p class="focus">{escape(p["focus"])}</p><div class="badges">{role_b}{badges}</div></div></article>')
         logo = next((f for f in sorted((OUT / "assets/logos").glob(LOGO[inst] + ".*"))), None) if (OUT / "assets/logos").exists() else None
         mark = f'<img class="inst__logo inst__logo--{LOGO[inst]}" src="assets/logos/{logo.name}" alt="{inst} logo">' if logo else ""
-        blocks += (f'<div class="inst"><div class="inst__head">{mark}<h3>{inst}</h3><p>{place}</p></div>'
+        blocks += (f'<div class="inst"><div class="inst__head">{mark}<h3{" class=\"sr-only\"" if mark else ""}>{inst}</h3><p>{place}</p></div>'
                    f'<div class="inst__people">{cards}</div></div>')
     html += f"""  <section class="section flow" id="people" aria-labelledby="people-h">
     <div class="wrap">

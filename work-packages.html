@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Work packages: HBC, Human–Building Coordination</title>
+<title>Research: HBC, Human–Building Coordination</title>
 <meta name="claude:search" content="Website for the HBC research project on human-building coordination: buildings where occupants and machine agents decide together. A 3D animated building explains the idea, with pages for the team, work packages, news, publications and contact. Clean academic project site in blue tones.">
 <meta name="description" content="The five work packages of the HBC project: human cognition, machine cognition, decision making, integration and realization.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Work packages: HBC, Human–Building Coordination">
+<meta property="og:title" content="Research: HBC, Human–Building Coordination">
 <meta property="og:description" content="The five work packages of the HBC project: human cognition, machine cognition, decision making, integration and realization.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/system.css?v=2aeb2b23">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -36,7 +36,7 @@
   --display-tracking-xl: -0.04em;
 }
 </style>
-<link rel="stylesheet" href="assets/hbc.css">
+<link rel="stylesheet" href="assets/hbc.css?v=2aeb2b23">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 
 </head>
@@ -46,7 +46,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="index.html" aria-label="HBC, Human–Building Coordination, home"><img class="hbc-mark" src="assets/brand/hbc-symbol.png" alt="" width="233" height="256">HBC</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="index.html">Project</a></div><div class="nav__item"><a class="nav__link" href="team.html">Team</a></div><div class="nav__item"><a class="nav__link" href="work-packages.html" aria-current="page">Work packages</a></div><div class="nav__item"><a class="nav__link" href="join.html">Join us</a></div><div class="nav__item"><a class="nav__link" href="news.html">News</a></div><div class="nav__item"><a class="nav__link" href="publications.html">Publications</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Project</a></div><div class="nav__item"><a class="nav__link" href="team.html">Team</a></div><div class="nav__item"><a class="nav__link" href="work-packages.html" aria-current="page">Research</a></div><div class="nav__item"><a class="nav__link" href="join.html">Join us</a></div><div class="nav__item"><a class="nav__link" href="news.html">News</a></div><div class="nav__item"><a class="nav__link" href="publications.html">Publications</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="contact.html">Contact the team</a>
@@ -60,119 +60,193 @@
   <section class="hero page-hero section flow" data-enter aria-labelledby="wp-h" style="--h:1">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="hero-notice">48 months · March 2027 to February 2031</p>
-        <h1 id="wp-h">Work packages</h1>
-        <p class="t-lead">How can buildings become participatory systems where people and machine agents decide together? Four open questions break this down, and five work packages answer them.</p>
+        <p class="hero-notice">Research · 48 months · March 2027 to February 2031</p>
+        <h1 id="wp-h">Explore the research</h1>
+        <p class="t-lead">How can buildings become participatory systems where people and machine agents decide together? Each work package below starts from the question it answers.</p>
         
       </div>
     </div>
   </section>
   <section class="section ground-navy" id="model" aria-labelledby="model-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="model-h">Five work packages, one system</h2><p>The architecture runs from the building on the left to the occupants on the right. WP2 owns sensing and the agents, WP3 deliberation and WP1 the interfaces. WP4 is the block around all of it, where the parts are integrated in the ETH lab, and WP5 takes the integrated system to the LivingLab. Select a package to see its leads and jump to its section below.</p></div>
-      <div class="wp3d" data-wp3d>
-        <div class="wp3d__stage">
-          <canvas aria-label="Animated 3D model of the five work packages and the flows between them"></canvas>
-          <div class="wp3d__labels" aria-hidden="true"><span class="wp3d__tag" data-wp-tag="wp1"><b>WP1</b> Human Cognition</span><span class="wp3d__tag" data-wp-tag="wp2"><b>WP2</b> Machine Cognition</span><span class="wp3d__tag" data-wp-tag="wp3"><b>WP3</b> Decision Making</span><span class="wp3d__tag" data-wp-tag="wp4"><b>WP4</b> Integration</span><span class="wp3d__tag" data-wp-tag="wp5"><b>WP5</b> Realization</span></div>
+      <div class="section-head"><h2 id="model-h">Five work packages, one system</h2><p>The diagram runs from the building on the left to the occupants on the right. WP2 builds the sensing and the agents, WP3 the deliberation, WP1 the interfaces. WP4 is the frame around them, where the parts are put together in the ETH lab, and WP5 takes the result to the LivingLab. Click a step or a work package to see its part of the loop and who leads it, or scroll to its section.</p></div>
+      <div class="wp3d loopmap" data-wpmap>
+      <ol class="flow-steps"><li data-step="sense" data-step-wp="wp2" tabindex="0"><span class="flow-steps__n">01 · WP2</span><b>Sense</b><p>The building reports its state through the building management system and through its own structure: floor vibrations show how rooms are used, without cameras.</p></li><li data-step="propose" data-step-wp="wp2" tabindex="0"><span class="flow-steps__n">02 · WP2</span><b>Propose</b><p>Agents for comfort, air quality, daylight, energy and occupancy read the digital twin. Each proposes an action and says why.</p></li><li data-step="speak" data-step-wp="wp1" tabindex="0"><span class="flow-steps__n">03 · WP1</span><b>Speak up</b><p>Occupants state goals and limits by chat, dashboard or voice, and see where each agent stands.</p></li><li data-step="decide" data-step-wp="wp3" tabindex="0"><span class="flow-steps__n">04 · WP3</span><b>Decide</b><p>Proposals and preferences meet under agreed rules. People and agents can object; the decision and its reasons are logged.</p></li><li data-step="act" data-step-wp="wp3" tabindex="0"><span class="flow-steps__n">05 · WP3</span><b>Act</b><p>The decision goes back to heating, cooling, shading and ventilation, and the loop starts again.</p></li></ol>
+      <div class="flow-where">
+        <p><span class="flow-steps__n">WP4 · Integration</span>Steps 01 to 05 run as one loop in the ETH ZCBS test cell. Participants compare it with manual and rule-based control.</p>
+        <p><span class="flow-steps__n">WP5 · Realization</span>The loop that works in the lab moves to the Villa Oxford LivingLab, where people live with it day to day.</p>
+      </div>
+        <div class="wpmap__bar">
+          <div class="wpmap__chips" role="group" aria-label="Work packages"><button type="button" class="wpmap__chip" data-wp-btn="wp1" style="--c:#f2a33a" aria-pressed="false" aria-controls="model-card"><b>WP1</b> Human Cognition</button><button type="button" class="wpmap__chip" data-wp-btn="wp2" style="--c:#00a6d6" aria-pressed="false" aria-controls="model-card"><b>WP2</b> Machine Cognition</button><button type="button" class="wpmap__chip" data-wp-btn="wp3" style="--c:#8b6fd6" aria-pressed="false" aria-controls="model-card"><b>WP3</b> Decision Making</button><button type="button" class="wpmap__chip" data-wp-btn="wp4" style="--c:#3d7ad6" aria-pressed="false" aria-controls="model-card"><b>WP4</b> Integration</button><button type="button" class="wpmap__chip" data-wp-btn="wp5" style="--c:#2fb39a" aria-pressed="false" aria-controls="model-card"><b>WP5</b> Realization</button></div>
+          <p class="wpmap__tip">Click a work package to see who leads it.</p>
         </div>
-        <div class="wp3d__side">
-          <div class="wp3d__btns" role="group" aria-label="Work packages"><button type="button" class="wp3d__btn" data-wp-btn="wp1" aria-pressed="false"><b>WP1</b> Human Cognition</button><button type="button" class="wp3d__btn" data-wp-btn="wp2" aria-pressed="false"><b>WP2</b> Machine Cognition</button><button type="button" class="wp3d__btn" data-wp-btn="wp3" aria-pressed="false"><b>WP3</b> Decision Making</button><button type="button" class="wp3d__btn" data-wp-btn="wp4" aria-pressed="false"><b>WP4</b> Integration</button><button type="button" class="wp3d__btn" data-wp-btn="wp5" aria-pressed="false"><b>WP5</b> Realization</button></div>
-          <div class="wp3d__panel" data-wp-panel="wp1" hidden><p class="t-label">WP1 · Human Cognition</p><h3>Interfaces that let occupants state goals and trade-offs, and see where the agents stand.</h3><p class="wp3d__leads"><span class="muted">Leads</span> Christoph Hölscher <span class="muted">(ETH Zurich)</span> and Andrew Sonta <span class="muted">(EPFL)</span></p><a class="link" href="work-packages.html#wp1">Read WP1</a></div><div class="wp3d__panel" data-wp-panel="wp2"><p class="t-label">WP2 · Machine Cognition</p><h3>The building as a federation of agents, each forming an opinion with its reasons.</h3><p class="wp3d__leads"><span class="muted">Leads</span> Ranjith Soman <span class="muted">(TU Delft)</span> and Eleni Chatzi <span class="muted">(ETH Zurich)</span></p><a class="link" href="work-packages.html#wp2">Read WP2</a></div><div class="wp3d__panel" data-wp-panel="wp3" hidden><p class="t-label">WP3 · Decision Making</p><h3>A deliberation engine where people and agents propose, object and agree, with a record of why.</h3><p class="wp3d__leads"><span class="muted">Leads</span> Daniel Hall <span class="muted">(TU Delft)</span> and Georgios Mavromatidis <span class="muted">(Empa)</span></p><p class="wp3d__leads"><span class="muted">Team</span> Jens Hunhevicz <span class="muted">(Empa)</span></p><a class="link" href="work-packages.html#wp3">Read WP3</a></div><div class="wp3d__panel" data-wp-panel="wp4" hidden><p class="t-label">WP4 · Integration</p><h3>The ETH ZCBS test cell, where comfort agents meet people under controlled conditions.</h3><p class="wp3d__leads"><span class="muted">Leads</span> Arno Schlueter <span class="muted">(ETH Zurich)</span></p><a class="link" href="work-packages.html#wp4">Read WP4</a></div><div class="wp3d__panel" data-wp-panel="wp5" hidden><p class="t-label">WP5 · Realization</p><h3>The Villa Oxford LivingLab in Acquarossa, where people live with the system.</h3><p class="wp3d__leads"><span class="muted">Leads</span> Benjamin Nott <span class="muted">(BLANCO)</span></p><a class="link" href="work-packages.html#wp5">Read WP5</a></div>
+        <div class="wpmap__stage">
+          <div class="wpmap__scroll"><svg class="wpmap__svg" viewBox="0 0 1200 580" role="img" aria-labelledby="model-title model-desc">
+  <title id="model-title">How the five work packages fit together</title>
+  <desc id="model-desc">Left to right: the physical building, sensing and actuation through the building management system and the structure as a sensor, the machine agents, the deliberation layer, the interfaces and the occupants. Sensor data flows to the agents, agents send proposals and occupants send preferences to deliberation, and the agreed decision flows back through the BMS to the building. WP2 covers sensing and agents, WP3 deliberation, WP1 interfaces and occupants. WP4 integrates all of this in the ETH ZCBS lab, and the result moves to WP5, the Villa Oxford LivingLab.</desc>
+  <g data-part="frame">
+    <rect x="16" y="40" width="904" height="520" rx="24" fill="#215caf" fill-opacity=".07" stroke="#215caf" stroke-width="3"/>
+    <text class="wpm-frame" x="28" y="27">WP4 Integration · ETH ZCBS lab</text>
+  </g>
+  <g data-part="b-wp2"><path d="M172,86 V78 H562 V86" fill="none" stroke="#9fb0c7" stroke-width="1.5"/><text class="wpm-wp" x="367.0" y="70" text-anchor="middle">WP2 Machine Cognition</text></g><g data-part="b-wp3"><path d="M590,86 V78 H640 V86" fill="none" stroke="#9fb0c7" stroke-width="1.5"/><text class="wpm-wp" x="615.0" y="70" text-anchor="middle">WP3</text></g><g data-part="b-wp1"><path d="M684,86 V78 H902 V86" fill="none" stroke="#9fb0c7" stroke-width="1.5"/><text class="wpm-wp" x="793.0" y="70" text-anchor="middle">WP1 Human Cognition</text></g>
+  <g class="wpm-lanes"><text class="wpm-lane" x="95" y="106" text-anchor="middle">Building</text><text class="wpm-lane" x="240" y="106" text-anchor="middle">Sensing and actuation</text><text class="wpm-lane" x="445" y="106" text-anchor="middle">Machine agents</text><text class="wpm-lane" x="615" y="106" text-anchor="middle">Deliberation</text><text class="wpm-lane" x="726" y="106" text-anchor="middle">Interfaces</text><text class="wpm-lane" x="850" y="106" text-anchor="middle">Occupants</text></g>
+  <g data-part="building">
+    <path d="M50,200 L95,164 L140,200 Z" fill="#8fa3bf" fill-opacity=".25" stroke="#8fa3bf" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="55" y="200" width="80" height="60" fill="#8fa3bf" fill-opacity=".12" stroke="#8fa3bf" stroke-width="2"/><rect x="68" y="220" width="16" height="18" fill="#8fa3bf" opacity=".5"/><rect x="106" y="220" width="16" height="18" fill="#8fa3bf" opacity=".5"/><rect x="55" y="260" width="80" height="60" fill="#8fa3bf" fill-opacity=".12" stroke="#8fa3bf" stroke-width="2"/><rect x="68" y="280" width="16" height="18" fill="#8fa3bf" opacity=".5"/><rect x="106" y="280" width="16" height="18" fill="#8fa3bf" opacity=".5"/><rect x="55" y="320" width="80" height="60" fill="#8fa3bf" fill-opacity=".12" stroke="#8fa3bf" stroke-width="2"/><rect x="68" y="340" width="16" height="18" fill="#8fa3bf" opacity=".5"/><rect x="106" y="340" width="16" height="18" fill="#8fa3bf" opacity=".5"/>
+    <line x1="36" y1="380" x2="152" y2="380" stroke="#8fa3bf" stroke-width="2"/>
+    <text class="wpm-s" x="95" y="402" text-anchor="middle">Physical building</text>
+  </g>
+  <g data-part="sensing">
+    <rect x="185" y="170" width="110" height="110" rx="12" fill="#8fa3bf" fill-opacity=".14" stroke="#8fa3bf" stroke-width="2.5"/>
+    <text class="wpm-m" x="240" y="222" text-anchor="middle" fill="#e6edf7">BMS</text>
+    <text class="wpm-s" x="240" y="244" text-anchor="middle">heat, cool, shade</text>
+    <path d="M182,306 q10,-10 20,0 t20,0 t20,0 t20,0 t20,0 t20,0" fill="none" stroke="#8fa3bf" stroke-width="1.8"/>
+    <rect x="180" y="318" width="120" height="22" rx="4" fill="#8fa3bf" fill-opacity=".4" stroke="#8fa3bf" stroke-width="1.5"/>
+    <text class="wpm-s" x="240" y="362" text-anchor="middle">Structure as a sensor</text>
+  </g>
+  <g data-part="agents">
+    <g stroke="#00a6d6" stroke-opacity=".5" stroke-width="1.5"><line x1="385" y1="270" x2="455" y2="170"/><line x1="385" y1="270" x2="535" y2="240"/><line x1="385" y1="270" x2="535" y2="330"/><line x1="385" y1="270" x2="455" y2="400"/><line x1="385" y1="270" x2="360" y2="178"/></g>
+    <line x1="360" y1="158" x2="379" y2="172" stroke="#00a6d6" stroke-opacity=".6"/><line x1="360" y1="158" x2="348" y2="194" stroke="#00a6d6" stroke-opacity=".6"/><line x1="360" y1="158" x2="360" y2="178" stroke="#00a6d6" stroke-opacity=".6"/><line x1="379" y1="172" x2="372" y2="194" stroke="#00a6d6" stroke-opacity=".6"/><line x1="379" y1="172" x2="341" y2="172" stroke="#00a6d6" stroke-opacity=".6"/><line x1="372" y1="194" x2="348" y2="194" stroke="#00a6d6" stroke-opacity=".6"/><line x1="372" y1="194" x2="360" y2="178" stroke="#00a6d6" stroke-opacity=".6"/><line x1="348" y1="194" x2="341" y2="172" stroke="#00a6d6" stroke-opacity=".6"/><line x1="341" y1="172" x2="360" y2="178" stroke="#00a6d6" stroke-opacity=".6"/><circle cx="360" cy="158" r="4" fill="#00a6d6"/><circle cx="379" cy="172" r="4" fill="#00a6d6"/><circle cx="372" cy="194" r="4" fill="#00a6d6"/><circle cx="348" cy="194" r="4" fill="#00a6d6"/><circle cx="341" cy="172" r="4" fill="#00a6d6"/><circle cx="360" cy="178" r="4" fill="#00a6d6"/><text class="wpm-s" x="360" y="140" text-anchor="middle">Knowledge graph</text>
+    <circle cx="385" cy="270" r="32" fill="#00a6d6" fill-opacity=".22" stroke="#00a6d6" stroke-width="2.5"/><text class="wpm-m" x="385" y="275" text-anchor="middle" fill="#e6f7fd">Space</text><circle cx="455" cy="170" r="22" fill="#00a6d6" fill-opacity=".22" stroke="#00a6d6" stroke-width="2.5"/><text class="wpm-s" x="455" y="209" text-anchor="middle">Thermal</text><circle cx="535" cy="240" r="22" fill="#00a6d6" fill-opacity=".22" stroke="#00a6d6" stroke-width="2.5"/><text class="wpm-s" x="535" y="279" text-anchor="middle">Lighting</text><circle cx="535" cy="330" r="22" fill="#00a6d6" fill-opacity=".22" stroke="#00a6d6" stroke-width="2.5"/><text class="wpm-s" x="535" y="369" text-anchor="middle">Occupancy</text><circle cx="455" cy="400" r="22" fill="#00a6d6" fill-opacity=".22" stroke="#00a6d6" stroke-width="2.5"/><text class="wpm-s" x="455" y="439" text-anchor="middle">Energy</text>
+  </g>
+  <g data-part="delib">
+    <rect x="596" y="122" width="38" height="340" rx="14" fill="#8b6fd6" fill-opacity=".4" stroke="#a993ef" stroke-width="2.5"/>
+    <text class="wpm-s" x="615" y="292" text-anchor="middle" fill="#efeaff" transform="rotate(-90 615 292)">people and agents meet</text>
+  </g>
+  <g data-part="interfaces">
+    <rect x="701" y="160" width="50" height="70" rx="7" fill="#0f1d33" stroke="#f2a33a" stroke-width="2.5"/><text class="wpm-s" x="726" y="248" text-anchor="middle">Tablet</text>
+    <rect x="703" y="258" width="46" height="34" rx="5" fill="#0f1d33" stroke="#f2a33a" stroke-width="2.5"/><circle cx="726" cy="275" r="7" fill="none" stroke="#f2a33a" stroke-width="2"/><text class="wpm-s" x="726" y="310" text-anchor="middle">Wall panel</text>
+    <rect x="713" y="326" width="26" height="44" rx="13" fill="#0f1d33" stroke="#f2a33a" stroke-width="2.5"/><path d="M706,360 q20,26 40,0 M726,386 v12 M714,398 h24" fill="none" stroke="#f2a33a" stroke-width="2"/><text class="wpm-s" x="726" y="420" text-anchor="middle">Voice</text>
+  </g>
+  <g data-part="occupants"><circle cx="850" cy="171" r="13" fill="#f2a33a"/><rect x="834" y="188" width="32" height="42" rx="15" fill="#f2a33a"/><circle cx="850" cy="261" r="13" fill="#f2a33a"/><rect x="834" y="278" width="32" height="42" rx="15" fill="#f2a33a"/><circle cx="850" cy="351" r="13" fill="#f2a33a"/><rect x="834" y="368" width="32" height="42" rx="15" fill="#f2a33a"/></g>
+  <g data-part="f-sense">
+    <path id="model-fs1" d="M140,228 C160,226 168,226 185,226" fill="none" stroke="#8fa3bf" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fs1"/></animateMotion></circle><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fs1"/></animateMotion></circle><path id="model-fs2" d="M140,334 C158,332 166,330 180,329" fill="none" stroke="#8fa3bf" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fs2"/></animateMotion></circle><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fs2"/></animateMotion></circle>
+    <path id="model-fs3" d="M295,240 C325,248 338,258 354,264" fill="none" stroke="#8fa3bf" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fs3"/></animateMotion></circle><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.90s"><mpath href="#model-fs3"/></animateMotion></circle><path id="model-fs4" d="M300,322 C326,312 340,300 358,288" fill="none" stroke="#8fa3bf" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fs4"/></animateMotion></circle><circle r="4.5" fill="#8fa3bf"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.90s"><mpath href="#model-fs4"/></animateMotion></circle>
+  </g>
+  <g data-part="f-propose">
+    <path id="model-fp1" d="M477,170 C530,170 560,190 596,196" fill="none" stroke="#00a6d6" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fp1"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fp1"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#model-fp1"/></animateMotion></circle><path id="model-fp2" d="M557,240 C570,240 582,242 596,244" fill="none" stroke="#00a6d6" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#00a6d6"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fp2"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.70s"><mpath href="#model-fp2"/></animateMotion></circle>
+    <path id="model-fp3" d="M557,330 C570,330 582,328 596,326" fill="none" stroke="#00a6d6" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#00a6d6"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fp3"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.70s"><mpath href="#model-fp3"/></animateMotion></circle><path id="model-fp4" d="M477,400 C530,400 560,392 596,386" fill="none" stroke="#00a6d6" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fp4"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fp4"/></animateMotion></circle><circle r="4.5" fill="#00a6d6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#model-fp4"/></animateMotion></circle>
+  </g>
+  <g data-part="f-speak">
+    <path id="model-fk1" d="M832,195 C800,195 780,195 752,195" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk1"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk1"/></animateMotion></circle><path id="model-fk2" d="M832,280 C800,278 776,276 750,275" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk2"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk2"/></animateMotion></circle><path id="model-fk3" d="M832,368 C800,364 770,356 740,350" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk3"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk3"/></animateMotion></circle>
+    <path id="model-fk4" d="M701,195 C670,198 652,206 634,212" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk4"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk4"/></animateMotion></circle><path id="model-fk5" d="M703,275 C670,276 652,278 634,280" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk5"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk5"/></animateMotion></circle><path id="model-fk6" d="M713,348 C680,348 655,350 634,352" fill="none" stroke="#f2a33a" stroke-opacity=".45" stroke-width="2"/><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fk6"/></animateMotion></circle><circle r="4.5" fill="#f2a33a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.80s"><mpath href="#model-fk6"/></animateMotion></circle>
+  </g>
+  <g data-part="f-act">
+    <path id="model-fa1" d="M615,462 V480 Q615,494 601,494 H332 Q318,494 318,480 V270 Q318,256 304,256 H295" fill="none" stroke="#a993ef" stroke-opacity=".45" stroke-width="2.5"/><circle r="4.5" fill="#a993ef"><animateMotion dur="6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fa1"/></animateMotion></circle><circle r="4.5" fill="#a993ef"><animateMotion dur="6s" repeatCount="indefinite" begin="-1.20s"><mpath href="#model-fa1"/></animateMotion></circle><circle r="4.5" fill="#a993ef"><animateMotion dur="6s" repeatCount="indefinite" begin="-2.40s"><mpath href="#model-fa1"/></animateMotion></circle><circle r="4.5" fill="#a993ef"><animateMotion dur="6s" repeatCount="indefinite" begin="-3.60s"><mpath href="#model-fa1"/></animateMotion></circle><circle r="4.5" fill="#a993ef"><animateMotion dur="6s" repeatCount="indefinite" begin="-4.80s"><mpath href="#model-fa1"/></animateMotion></circle>
+    <path id="model-fa2" d="M185,262 C165,264 155,264 140,264" fill="none" stroke="#a993ef" stroke-opacity=".45" stroke-width="2.5"/><circle r="4.5" fill="#a993ef"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fa2"/></animateMotion></circle><circle r="4.5" fill="#a993ef"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.70s"><mpath href="#model-fa2"/></animateMotion></circle>
+    <text class="wpm-s" x="466" y="520" text-anchor="middle" fill="#a993ef">The agreed decision goes back through the BMS to the building</text>
+  </g>
+  <g data-part="f-out">
+    <path id="model-fo" d="M920,300 H962" fill="none" stroke="#5b8fe0" stroke-opacity=".45" stroke-width="4"/><circle r="4.5" fill="#5b8fe0"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#model-fo"/></animateMotion></circle><circle r="4.5" fill="#5b8fe0"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.70s"><mpath href="#model-fo"/></animateMotion></circle><path d="M960,290 L976,300 L960,310 Z" fill="#5b8fe0"/>
+  </g>
+  <g data-part="wp5">
+    <rect x="978" y="190" width="204" height="230" rx="18" fill="#2fb39a" fill-opacity=".07" stroke="#2fb39a" stroke-width="3"/>
+    <text class="wpm-frame wpm-frame--calm" x="1080" y="228" text-anchor="middle">WP5 Realization</text>
+    <path d="M1015.2,300 L1035,282.4 L1054.8,300 V324.2 H1015.2 Z" fill="none" stroke="#2fb39a" stroke-width="2" stroke-linejoin="round"/><rect x="1030.6" y="309.9" width="8.8" height="14.3" fill="#ffd89a" opacity=".8"/><path d="M1059.6,290 L1083,269.2 L1106.4,290 V318.6 H1059.6 Z" fill="none" stroke="#2fb39a" stroke-width="2" stroke-linejoin="round"/><rect x="1077.8" y="301.7" width="10.4" height="16.900000000000002" fill="#ffd89a" opacity=".8"/><path d="M1112,304 L1130,288 L1148,304 V326 H1112 Z" fill="none" stroke="#2fb39a" stroke-width="2" stroke-linejoin="round"/><rect x="1126" y="313" width="8" height="13" fill="#ffd89a" opacity=".8"/>
+    <text class="wpm-m" x="1080" y="368" text-anchor="middle" fill="#e6edf7">Villa Oxford</text>
+    <text class="wpm-m" x="1080" y="390" text-anchor="middle" fill="#e6edf7">LivingLab</text>
+  </g>
+  <g class="wpmap__hits">
+    <g class="wpmap__hit" data-wp="wp4" style="--c:#3d7ad6" tabindex="0" role="button" aria-label="WP4 Integration: the ETH ZCBS lab that holds the whole loop"><rect x="16" y="8" width="160" height="552" rx="20"/><rect x="176" y="480" width="740" height="80" rx="20"/></g>
+    <g class="wpmap__hit" data-wp="wp2" style="--c:#00a6d6" tabindex="0" role="button" aria-label="WP2 Machine Cognition: sensing and machine agents"><rect x="172" y="58" width="394" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp3" style="--c:#8b6fd6" tabindex="0" role="button" aria-label="WP3 Decision Making: deliberation"><rect x="582" y="58" width="66" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp1" style="--c:#f2a33a" tabindex="0" role="button" aria-label="WP1 Human Cognition: interfaces and occupants"><rect x="680" y="58" width="226" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp5" style="--c:#2fb39a" tabindex="0" role="button" aria-label="WP5 Realization: the Villa Oxford LivingLab"><rect x="972" y="184" width="216" height="242" rx="20"/></g>
+  </g>
+</svg></div>
+          <p class="wpmap__hint">Swipe sideways to see the whole loop.</p>
+          <div class="wpmap__card" id="model-card" role="dialog" aria-label="Work package" tabindex="-1" hidden>
+            <button type="button" class="wpmap__close" aria-label="Close">×</button>
+            <div class="wpmap__panel" data-wp-panel="wp1" hidden><p class="wpmap__card-id" style="--c:#f2a33a"><b>WP1</b> Human Cognition</p><p class="wpmap__card-sum">Interfaces that let occupants state goals and trade-offs, and see where the agents stand.</p><p class="wpmap__card-h">Leads</p><ul class="wpmap__people"><li><a href="team.html#hoelscher"><img src="assets/people/hoelscher.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Christoph Hölscher</b><br><span class="muted">ETH Zurich</span></span></a></li><li><a href="team.html#sonta"><img src="assets/people/sonta.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Andrew Sonta</b><br><span class="muted">EPFL</span></span></a></li></ul><a class="link" href="work-packages.html#wp1">Read WP1</a></div><div class="wpmap__panel" data-wp-panel="wp2" hidden><p class="wpmap__card-id" style="--c:#00a6d6"><b>WP2</b> Machine Cognition</p><p class="wpmap__card-sum">The building as a federation of agents, each forming an opinion with its reasons.</p><p class="wpmap__card-h">Leads</p><ul class="wpmap__people"><li><a href="team.html#soman"><img src="assets/people/soman.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Ranjith Soman</b><br><span class="muted">TU Delft</span></span></a></li><li><a href="team.html#chatzi"><img src="assets/people/chatzi.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Eleni Chatzi</b><br><span class="muted">ETH Zurich</span></span></a></li></ul><a class="link" href="work-packages.html#wp2">Read WP2</a></div><div class="wpmap__panel" data-wp-panel="wp3" hidden><p class="wpmap__card-id" style="--c:#8b6fd6"><b>WP3</b> Decision Making</p><p class="wpmap__card-sum">A deliberation engine where people and agents propose, object and agree, with a record of why.</p><p class="wpmap__card-h">Leads</p><ul class="wpmap__people"><li><a href="team.html#hall"><img src="assets/people/hall.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Daniel Hall</b><br><span class="muted">TU Delft</span></span></a></li><li><a href="team.html#mavromatidis"><img src="assets/people/mavromatidis.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Georgios Mavromatidis</b><br><span class="muted">Empa</span></span></a></li></ul><p class="wpmap__card-h">Team</p><ul class="wpmap__people"><li><a href="team.html#hunhevicz"><img src="assets/people/hunhevicz.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Jens Hunhevicz</b><br><span class="muted">Empa</span></span></a></li></ul><a class="link" href="work-packages.html#wp3">Read WP3</a></div><div class="wpmap__panel" data-wp-panel="wp4" hidden><p class="wpmap__card-id" style="--c:#3d7ad6"><b>WP4</b> Integration</p><p class="wpmap__card-sum">The ETH ZCBS test cell, where comfort agents meet people under controlled conditions.</p><p class="wpmap__card-h">Leads</p><ul class="wpmap__people"><li><a href="team.html#schlueter"><img src="assets/people/schlueter.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Arno Schlueter</b><br><span class="muted">ETH Zurich</span></span></a></li></ul><a class="link" href="work-packages.html#wp4">Read WP4</a></div><div class="wpmap__panel" data-wp-panel="wp5" hidden><p class="wpmap__card-id" style="--c:#2fb39a"><b>WP5</b> Realization</p><p class="wpmap__card-sum">The Villa Oxford LivingLab in Acquarossa, where people live with the system.</p><p class="wpmap__card-h">Leads</p><ul class="wpmap__people"><li><a href="team.html#nott"><img src="assets/people/nott.jpg" alt="" width="36" height="36" loading="lazy"><span><b>Benjamin Nott</b><br><span class="muted">BLANCO</span></span></a></li></ul><a class="link" href="work-packages.html#wp5">Read WP5</a></div>
+          </div>
         </div>
+        <ul class="wp3d__legend" aria-label="Colour key">
+          <li style="--c:#f2a33a">People</li><li style="--c:#00a6d6">Machine agents</li><li style="--c:#8fa3bf">Building and sensors</li><li style="--c:#8b6fd6">Deliberation</li>
+        </ul>
       </div>
     </div>
   </section>
-  <section class="section flow" id="wp1" aria-labelledby="wp1-h">
+  <section class="section flow" id="packages" aria-labelledby="packages-h">
     <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">RQ1</span><p class="wp-q__text">How should occupants interact with the building and its agents when decisions are meant to be shared?</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">WP1</p>
-          <h2 id="wp1-h">Human Cognition</h2>
-          <p class="t-lead" style="margin-top:16px">Interfaces that let occupants state goals and trade-offs, and see where the agents stand.</p>
-          <p style="margin-top:16px">WP1 captures preferences, constraints and context from occupants. We build conversational and dashboard interfaces that turn natural language into structured goals, priorities and acceptable trade-offs, and that show the positions of every agent so people can follow agreements and conflicts as a decision forms.</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#hoelscher"><img src="assets/people/hoelscher.jpg" alt=""><span><b style="font-weight:500">Christoph Hölscher</b><br><span class="muted">ETH Zurich</span></span></a><a class="wp-lead" href="team.html#sonta"><img src="assets/people/sonta.jpg" alt=""><span><b style="font-weight:500">Andrew Sonta</b><br><span class="muted">EPFL</span></span></a></div>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what"><li>Map how occupants can take part: chat, dashboards and voice, or implicit sensing that asks nothing of them.</li><li>Build interfaces that turn what people say into goals, priorities and acceptable trade-offs.</li><li>Show every agent&#x27;s position so people can follow agreements and conflicts as a decision forms.</li><li>Test the interfaces in the ZCBS lab and, with EPFL, in how people share and use space.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section flow ground-surface" id="wp2" aria-labelledby="wp2-h">
-    <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">RQ2</span><p class="wp-q__text">How can sensing and cognitive digital twin agents turn the building into a distributed machine that forms its own view on how to run it?</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">WP2</p>
-          <h2 id="wp2-h">Machine Cognition</h2>
-          <p class="t-lead" style="margin-top:16px">The building as a federation of agents, each forming an opinion with its reasons.</p>
-          <p style="margin-top:16px">WP2 represents the building as a federation of specialised agents for thermal comfort, air quality, daylight, energy and occupancy, instead of one monolithic model. Each agent reads the building&#x27;s state through a cognitive digital twin and gives a structured opinion with its rationale. The structure itself becomes a privacy-preserving sensor: floor vibrations reveal how spaces are used.</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#soman"><img src="assets/people/soman.jpg" alt=""><span><b style="font-weight:500">Ranjith Soman</b><br><span class="muted">TU Delft</span></span></a><a class="wp-lead" href="team.html#chatzi"><img src="assets/people/chatzi.jpg" alt=""><span><b style="font-weight:500">Eleni Chatzi</b><br><span class="muted">ETH Zurich</span></span></a></div>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what"><li>Give comfort, air quality, daylight, energy and occupancy each its own agent, with a shared knowledge graph as memory.</li><li>Use the structure as a sensor: floor vibrations reveal how spaces are used without cameras.</li><li>Let agents propose actions with their reasons, and learn from how occupants respond.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section flow" id="wp3" aria-labelledby="wp3-h">
-    <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">RQ3</span><p class="wp-q__text">How should authority be split across operational, preference and governance decisions, so that each decision stays transparent, contestable and acceptable?</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">WP3</p>
-          <h2 id="wp3-h">Decision Making</h2>
-          <p class="t-lead" style="margin-top:16px">A deliberation engine where people and agents propose, object and agree, with a record of why.</p>
-          <p style="margin-top:16px">WP3 builds the engine that coordinates agents across operational, preference and governance decisions without a centralised Building Management System. Every agent, human or machine, can submit proposals, objections, confidence levels and justifications. We test negotiation protocols and incentive schemes, and add an accountability layer so each decision can be traced and explained.</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#hall"><img src="assets/people/hall.jpg" alt=""><span><b style="font-weight:500">Daniel Hall</b><br><span class="muted">TU Delft</span></span></a><a class="wp-lead" href="team.html#mavromatidis"><img src="assets/people/mavromatidis.jpg" alt=""><span><b style="font-weight:500">Georgios Mavromatidis</b><br><span class="muted">Empa</span></span></a></div><p class="t-label muted" style="margin-top:16px">Team</p><div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#hunhevicz"><img src="assets/people/hunhevicz.jpg" alt=""><span><b style="font-weight:500">Jens Hunhevicz</b><br><span class="muted">Empa</span></span></a></div>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what"><li>Map who decides what in a building, where authority sits and where goals conflict.</li><li>Design negotiation protocols and incentives so people and agents can propose, object and agree.</li><li>Log every decision with its reasons, so anyone can trace why the building acted.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section flow ground-surface" id="wp4" aria-labelledby="wp4-h">
-    <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">RQ4 · in the lab</span><p class="wp-q__text">When does coordination improve comfort, energy use and acceptance compared with conventional control, in the lab and in daily life?</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">WP4</p>
-          <h2 id="wp4-h">Integration</h2>
-          <p class="t-lead" style="margin-top:16px">The ETH ZCBS test cell, where comfort agents meet people under controlled conditions.</p>
-          <p style="margin-top:16px">WP4 links the decision engine to a real room. In the modular test cell of the ETH ZCBS laboratory, with radiant panels, local fans, dynamic shading and an artificial sun in a climate chamber, participants experience three regimes: manual control, rule-based control and comfort agents that decide with them. Wearable sensors and repeated surveys measure how each one feels and performs.</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#schlueter"><img src="assets/people/schlueter.jpg" alt=""><span><b style="font-weight:500">Arno Schlueter</b><br><span class="muted">ETH Zurich</span></span></a></div>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what"><li>Set up the ETH ZCBS test cell with radiant panels, local fans, dynamic shading and an artificial sun.</li><li>Run participant studies that compare manual control, rule-based control and comfort agents.</li><li>Train comfort agents that learn online and check that they carry over to other rooms.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section flow" id="wp5" aria-labelledby="wp5-h">
-    <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">RQ4 · in daily life</span><p class="wp-q__text">When does coordination improve comfort, energy use and acceptance compared with conventional control, in the lab and in daily life?</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">WP5</p>
-          <h2 id="wp5-h">Realization</h2>
-          <p class="t-lead" style="margin-top:16px">The Villa Oxford LivingLab in Acquarossa, where people live with the system.</p>
-          <p style="margin-top:16px">WP5 takes the findings of WP1 to WP3 and the prototype of WP4 into a building people live in: the Villa Oxford LivingLab in Acquarossa, Ticino. Environmental, interface and operational sensing, the structure-as-a-sensor setup and the governance layer run together, so we can measure coordination, energy, engagement and robustness in daily use.</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px"><a class="wp-lead" href="team.html#nott"><img src="assets/people/nott.jpg" alt=""><span><b style="font-weight:500">Benjamin Nott</b><br><span class="muted">BLANCO</span></span></a></div>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what"><li>Install sensing, interfaces and the structure-as-a-sensor setup in the Villa Oxford LivingLab.</li><li>Run the full system in daily life, with people living in the houses.</li><li>Measure coordination, energy, engagement and robustness against today&#x27;s building control.</li></ul>
+      <div class="section-head"><h2 id="packages-h">Each work package and the question it answers</h2><p>Pick a work package to read its research question, what we will do and who leads it.</p></div>
+      <div class="wpx" data-wpx>
+        <div class="wpx__tabs" role="tablist" aria-label="Work packages" aria-orientation="vertical"><button type="button" class="wpx__tab" role="tab" id="tab-wp1" aria-controls="wp1" aria-selected="false" tabindex="-1" data-wpx-tab="wp1" style="--c:#f2a33a"><span class="wpx__tab-n">WP1</span><span class="wpx__tab-name">Human Cognition</span><span class="wpx__tab-rq">RQ1</span></button><button type="button" class="wpx__tab" role="tab" id="tab-wp2" aria-controls="wp2" aria-selected="false" tabindex="-1" data-wpx-tab="wp2" style="--c:#00a6d6"><span class="wpx__tab-n">WP2</span><span class="wpx__tab-name">Machine Cognition</span><span class="wpx__tab-rq">RQ2</span></button><button type="button" class="wpx__tab" role="tab" id="tab-wp3" aria-controls="wp3" aria-selected="false" tabindex="-1" data-wpx-tab="wp3" style="--c:#8b6fd6"><span class="wpx__tab-n">WP3</span><span class="wpx__tab-name">Decision Making</span><span class="wpx__tab-rq">RQ3</span></button><button type="button" class="wpx__tab" role="tab" id="tab-wp4" aria-controls="wp4" aria-selected="false" tabindex="-1" data-wpx-tab="wp4" style="--c:#3d7ad6"><span class="wpx__tab-n">WP4</span><span class="wpx__tab-name">Integration</span><span class="wpx__tab-rq">RQ4</span></button><button type="button" class="wpx__tab" role="tab" id="tab-wp5" aria-controls="wp5" aria-selected="false" tabindex="-1" data-wpx-tab="wp5" style="--c:#2fb39a"><span class="wpx__tab-n">WP5</span><span class="wpx__tab-name">Realization</span><span class="wpx__tab-rq">RQ4</span></button></div>
+        <div class="wpx__cards">
+        <article class="wpx__card" id="wp1" role="tabpanel" aria-labelledby="wp1-h" tabindex="-1" data-wpx-panel="wp1" style="--c:#f2a33a">
+          <div class="wp-q"><span class="wp-q__id">RQ1 · The question</span><p class="wp-q__text">How should occupants interact with the building and its agents when decisions are meant to be shared?</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">WP1 · How we answer it</p>
+            <h3 class="wpx__title" id="wp1-h">Human Cognition</h3>
+            <p class="wpx__sum">Interfaces that let occupants state goals and trade-offs, and see where the agents stand.</p>
+            <p class="wpx__abs">WP1 captures preferences, constraints and context from occupants. We build conversational and dashboard interfaces that turn natural language into structured goals, priorities and acceptable trade-offs, and that show the positions of every agent so people can follow agreements and conflicts as a decision forms.</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what"><li>Map how occupants can take part: chat, dashboards and voice, or implicit sensing that asks nothing of them.</li><li>Build interfaces that turn what people say into goals, priorities and acceptable trade-offs.</li><li>Show every agent&#x27;s position so people can follow agreements and conflicts as a decision forms.</li><li>Test the interfaces in the ZCBS lab and, with EPFL, in how people share and use space.</li></ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads"><a class="wp-lead" href="team.html#hoelscher"><img src="assets/people/hoelscher.jpg" alt=""><span><b style="font-weight:500">Christoph Hölscher</b><br><span class="muted">ETH Zurich</span></span></a><a class="wp-lead" href="team.html#sonta"><img src="assets/people/sonta.jpg" alt=""><span><b style="font-weight:500">Andrew Sonta</b><br><span class="muted">EPFL</span></span></a></div></div>
+              
+            </div>
+          </div>
+        </article>
+        <article class="wpx__card" id="wp2" role="tabpanel" aria-labelledby="wp2-h" tabindex="-1" data-wpx-panel="wp2" style="--c:#00a6d6">
+          <div class="wp-q"><span class="wp-q__id">RQ2 · The question</span><p class="wp-q__text">How can sensing and cognitive digital twin agents turn the building into a distributed machine that forms its own view on how to run it?</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">WP2 · How we answer it</p>
+            <h3 class="wpx__title" id="wp2-h">Machine Cognition</h3>
+            <p class="wpx__sum">The building as a federation of agents, each forming an opinion with its reasons.</p>
+            <p class="wpx__abs">WP2 represents the building as a federation of specialised agents for thermal comfort, air quality, daylight, energy and occupancy, instead of one monolithic model. Each agent reads the building&#x27;s state through a cognitive digital twin and gives a structured opinion with its rationale. The structure itself becomes a privacy-preserving sensor: floor vibrations reveal how spaces are used.</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what"><li>Give comfort, air quality, daylight, energy and occupancy each its own agent, with a shared knowledge graph as memory.</li><li>Use the structure as a sensor: floor vibrations reveal how spaces are used without cameras.</li><li>Let agents propose actions with their reasons, and learn from how occupants respond.</li></ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads"><a class="wp-lead" href="team.html#soman"><img src="assets/people/soman.jpg" alt=""><span><b style="font-weight:500">Ranjith Soman</b><br><span class="muted">TU Delft</span></span></a><a class="wp-lead" href="team.html#chatzi"><img src="assets/people/chatzi.jpg" alt=""><span><b style="font-weight:500">Eleni Chatzi</b><br><span class="muted">ETH Zurich</span></span></a></div></div>
+              
+            </div>
+          </div>
+        </article>
+        <article class="wpx__card" id="wp3" role="tabpanel" aria-labelledby="wp3-h" tabindex="-1" data-wpx-panel="wp3" style="--c:#8b6fd6">
+          <div class="wp-q"><span class="wp-q__id">RQ3 · The question</span><p class="wp-q__text">How should authority be split across operational, preference and governance decisions, so that each decision stays transparent, contestable and acceptable?</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">WP3 · How we answer it</p>
+            <h3 class="wpx__title" id="wp3-h">Decision Making</h3>
+            <p class="wpx__sum">A deliberation engine where people and agents propose, object and agree, with a record of why.</p>
+            <p class="wpx__abs">WP3 builds the engine that coordinates agents across operational, preference and governance decisions without a centralised Building Management System. Every agent, human or machine, can submit proposals, objections, confidence levels and justifications. We test negotiation protocols and incentive schemes, and add an accountability layer so each decision can be traced and explained.</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what"><li>Map who decides what in a building, where authority sits and where goals conflict.</li><li>Design negotiation protocols and incentives so people and agents can propose, object and agree.</li><li>Log every decision with its reasons, so anyone can trace why the building acted.</li></ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads"><a class="wp-lead" href="team.html#hall"><img src="assets/people/hall.jpg" alt=""><span><b style="font-weight:500">Daniel Hall</b><br><span class="muted">TU Delft</span></span></a><a class="wp-lead" href="team.html#mavromatidis"><img src="assets/people/mavromatidis.jpg" alt=""><span><b style="font-weight:500">Georgios Mavromatidis</b><br><span class="muted">Empa</span></span></a></div></div>
+              <div><p class="t-label muted">Team</p><div class="wp-leads"><a class="wp-lead" href="team.html#hunhevicz"><img src="assets/people/hunhevicz.jpg" alt=""><span><b style="font-weight:500">Jens Hunhevicz</b><br><span class="muted">Empa</span></span></a></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="wpx__card" id="wp4" role="tabpanel" aria-labelledby="wp4-h" tabindex="-1" data-wpx-panel="wp4" style="--c:#3d7ad6">
+          <div class="wp-q"><span class="wp-q__id">RQ4 · in the lab · The question</span><p class="wp-q__text">When does coordination improve comfort, energy use and acceptance compared with conventional control, in the lab and in daily life?</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">WP4 · How we answer it</p>
+            <h3 class="wpx__title" id="wp4-h">Integration</h3>
+            <p class="wpx__sum">The ETH ZCBS test cell, where comfort agents meet people under controlled conditions.</p>
+            <p class="wpx__abs">WP4 links the decision engine to a real room. In the modular test cell of the ETH ZCBS laboratory, with radiant panels, local fans, dynamic shading and an artificial sun in a climate chamber, participants experience three regimes: manual control, rule-based control and comfort agents that decide with them. Wearable sensors and repeated surveys measure how each one feels and performs.</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what"><li>Set up the ETH ZCBS test cell with radiant panels, local fans, dynamic shading and an artificial sun.</li><li>Run participant studies that compare manual control, rule-based control and comfort agents.</li><li>Train comfort agents that learn online and check that they carry over to other rooms.</li></ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads"><a class="wp-lead" href="team.html#schlueter"><img src="assets/people/schlueter.jpg" alt=""><span><b style="font-weight:500">Arno Schlueter</b><br><span class="muted">ETH Zurich</span></span></a></div></div>
+              
+            </div>
+          </div>
+        </article>
+        <article class="wpx__card" id="wp5" role="tabpanel" aria-labelledby="wp5-h" tabindex="-1" data-wpx-panel="wp5" style="--c:#2fb39a">
+          <div class="wp-q"><span class="wp-q__id">RQ4 · in daily life · The question</span><p class="wp-q__text">When does coordination improve comfort, energy use and acceptance compared with conventional control, in the lab and in daily life?</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">WP5 · How we answer it</p>
+            <h3 class="wpx__title" id="wp5-h">Realization</h3>
+            <p class="wpx__sum">The Villa Oxford LivingLab in Acquarossa, where people live with the system.</p>
+            <p class="wpx__abs">WP5 takes the findings of WP1 to WP3 and the prototype of WP4 into a building people live in: the Villa Oxford LivingLab in Acquarossa, Ticino. Environmental, interface and operational sensing, the structure-as-a-sensor setup and the governance layer run together, so we can measure coordination, energy, engagement and robustness in daily use.</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what"><li>Install sensing, interfaces and the structure-as-a-sensor setup in the Villa Oxford LivingLab.</li><li>Run the full system in daily life, with people living in the houses.</li><li>Measure coordination, energy, engagement and robustness against today&#x27;s building control.</li></ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads"><a class="wp-lead" href="team.html#nott"><img src="assets/people/nott.jpg" alt=""><span><b style="font-weight:500">Benjamin Nott</b><br><span class="muted">BLANCO</span></span></a></div></div>
+              
+            </div>
+          </div>
+        </article>
         </div>
       </div>
     </div>
@@ -194,8 +268,8 @@
           <p class="footer__lede">Human–Building Coordination: a research project by ETH Zurich, TU Delft, EPFL, Empa and BLANCO.</p>
           <p class="funding"><span>Supported by the Dutch Research Council (NWO) and the Swiss National Science Foundation (SNSF), grant no. 10.010.661.</span></p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Pages</h3><ul><li><a href="index.html">Project</a></li><li><a href="team.html">Team</a></li><li><a href="work-packages.html">Work packages</a></li><li><a href="join.html">Join us</a></li><li><a href="news.html">News</a></li><li><a href="publications.html">Publications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div class="span-3 start-10 footer__col"><h3>Contact</h3><ul><li><a href="mailto:r.soman@tudelft.nl">r.soman@tudelft.nl</a></li><li><a href="team.html">Team and institutions</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Pages</h3><ul><li><a href="index.html">Project</a></li><li><a href="team.html">Team</a></li><li><a href="work-packages.html">Research</a></li><li><a href="join.html">Join us</a></li><li><a href="news.html">News</a></li><li><a href="publications.html">Publications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="span-3 start-10 footer__col"><h3>Contact</h3><ul><li><a href="mailto:d.m.hall@tudelft.nl">d.m.hall@tudelft.nl</a></li><li><a href="team.html">Team and institutions</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 HBC project</span>
@@ -204,8 +278,8 @@
     </div>
   </div>
 </footer>
-<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/system.js?v=2aeb2b23"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/js/hbc.js"></script>
+<script type="module" src="assets/js/hbc.js?v=2aeb2b23"></script>
 </body>
 </html>

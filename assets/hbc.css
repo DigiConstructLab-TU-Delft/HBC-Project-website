@@ -280,3 +280,168 @@ footer.closing.closing--short { height: auto; min-height: 0; }
 .wp3d__side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: start; }
 .wp3d__side .wp3d__panel { border-top: 0; padding-top: 0; }
 @media (max-width: 1023px) { .wp3d__side { grid-template-columns: 1fr; } .wp3d__side .wp3d__panel { border-top: 1px solid var(--line-strong); padding-top: var(--s-5); } }
+
+/* ---------- question and work package as one block */
+.rqs { border-top: 0; display: grid; gap: var(--s-4); }
+.rq { grid-template-columns: minmax(0, 7fr) minmax(48px, 1fr) minmax(0, 3fr); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--s-5) var(--s-6); background: color-mix(in oklab, var(--accent) 3%, var(--bg)); }
+.rq__ask { display: grid; gap: 8px; }
+.rq__wps { align-content: center; }
+.rq__wps .rq__id { flex-basis: 100%; font-size: 12px; opacity: .8; }
+@media (max-width: 1023px) { .rq { grid-template-columns: 1fr; } .rq__wps { grid-column: 1; border-top: 1px solid var(--line); padding-top: var(--s-3); } }
+.wp-block { border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: clip; background: var(--bg); }
+.wp-block .wp-q { max-width: none; margin: 0; border-left: 0; padding: var(--s-6) var(--s-7); background: color-mix(in oklab, var(--accent) 7%, var(--bg)); border-bottom: 1px solid var(--line-strong); }
+.wp-block__body { padding: var(--s-7); }
+@media (max-width: 639px) { .wp-block .wp-q, .wp-block__body { padding: var(--s-5); } }
+
+/* ---------- how the work packages fit together: the loop in steps */
+.flow-steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); counter-reset: none; }
+.flow-steps li { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); display: grid; gap: 6px; align-content: start; position: relative; }
+.flow-steps li:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 50%; width: 8px; height: 8px; border-top: 1.5px solid var(--line-strong); border-right: 1.5px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); }
+.flow-steps b { font-weight: 500; font-size: var(--t-card); }
+.flow-steps p, .flow-where p { margin: 0; font-size: var(--t-small); line-height: 1.5; opacity: .85; }
+.flow-steps__n { display: block; font: 500 12px/1.4 var(--font-mono); color: var(--delft); margin-bottom: 4px; }
+.flow-where { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-3); }
+.flow-where p { border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: var(--s-4); }
+@media (max-width: 1023px) { .flow-steps { grid-template-columns: 1fr 1fr; } .flow-steps li::after { display: none; } .flow-where { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .flow-steps { grid-template-columns: 1fr; } }
+
+/* ---------- 2D diagram: how the work packages fit together.
+   One colour per kind of actor: people amber, machine agents cyan, building and sensors slate,
+   deliberation violet. WP4 and WP5 are outlines. */
+.loopmap { gap: var(--s-5); }
+.loopmap > *, .wpmap__stage, .wpmap__scroll { min-width: 0; }
+.loopmap .flow-steps { margin-top: 0; }
+.wpmap__stage { border-radius: var(--r-lg); background: radial-gradient(120% 90% at 50% 40%, #13233a 0%, #0b1626 70%); border: 1px solid var(--line); padding: var(--s-4); }
+.wpmap__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wpmap__svg { display: block; width: 100%; height: auto; }
+.wpmap__svg text { font-family: var(--font-text, system-ui); fill: #c9d6e8; }
+.wpmap__svg .wpm-s { font-size: 13px; }
+.wpmap__svg .wpm-m { font-size: 16px; font-weight: 600; }
+.wpmap__svg .wpm-lane { font: 500 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; fill: #9fb0c7; }
+.wpmap__svg .wpm-wp { font: 600 13px/1 var(--font-mono); fill: #dfe8f4; }
+.wpmap__svg .wpm-frame { font-size: 18px; font-weight: 600; fill: #8fb4ec; }
+.wpmap__svg .wpm-frame--calm { fill: #7fdcc4; font-size: 17px; }
+.wpmap__svg [data-part] { transition: opacity 250ms ease; }
+.loopmap.is-dim .wpmap__svg [data-part]:not(.is-lit), .loopmap.is-dim .wpm-lanes { opacity: .22; }
+.wpmap__hit { cursor: pointer; outline: none; }
+.wpmap__hit rect { fill: transparent; stroke: transparent; stroke-width: 4; transition: stroke 200ms, fill 200ms; }
+.wpmap__hit:hover rect { stroke: color-mix(in oklab, var(--c) 55%, transparent); stroke-dasharray: 8 6; }
+.wpmap__hit.is-on rect { stroke: var(--c); stroke-dasharray: none; fill: color-mix(in oklab, var(--c) 8%, transparent); }
+.wpmap__hit:focus-visible rect { stroke: #fff; stroke-dasharray: 8 6; }
+/* WP4 and WP5 already have a frame: selecting them thickens it instead */
+.wpmap__hit[data-wp="wp4"].is-on rect, .wpmap__hit[data-wp="wp5"].is-on rect { stroke: transparent; fill: transparent; }
+.loopmap[data-sel="wp4"] [data-part="frame"] rect { stroke-width: 7; stroke: #3d7ad6; }
+.loopmap[data-sel="wp5"] [data-part="wp5"] > rect { stroke-width: 7; }
+/* work package chips above the diagram; the chosen one fills with its colour */
+.wpmap__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.wpmap__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wpmap__chip { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 14px; border-radius: 999px; border: 1.5px solid color-mix(in oklab, var(--c) 60%, transparent); color: #e6edf7; font-size: 14px; line-height: 1.2; transition: background 180ms, border-color 180ms, color 180ms; }
+.wpmap__chip b { font: 600 12.5px/1 var(--font-mono); color: var(--c); }
+.wpmap__chip:hover { border-color: var(--c); background: color-mix(in oklab, var(--c) 14%, transparent); }
+.wpmap__chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.wpmap__chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #0b1626; font-weight: 600; }
+.wpmap__chip[aria-pressed="true"] b { color: #0b1626; }
+.wpmap__chip[aria-pressed="true"]:is([data-wp-btn="wp3"], [data-wp-btn="wp4"]), .wpmap__chip[aria-pressed="true"]:is([data-wp-btn="wp3"], [data-wp-btn="wp4"]) b { color: #fff; }
+.wpmap__tip { margin: 0; font-size: var(--t-small); color: #9fb0c7; }
+.loopmap.is-dim .wpmap__tip { visibility: hidden; }
+/* the card that opens beside the chosen part of the diagram */
+.wpmap__stage { position: relative; }
+.wpmap__card { position: absolute; z-index: 5; width: min(340px, calc(100% - 24px)); box-sizing: border-box; padding: 18px 20px 18px; border-radius: var(--r-lg); background: #f7f9fc; color: #0b1626; box-shadow: 0 18px 48px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); outline: none; }
+.wpmap__card[hidden] { display: none; }
+.wpmap__card.is-in { animation: wpm-in 260ms ease both; }
+@keyframes wpm-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wpmap__card.is-in { animation: none; } }
+.wpmap__close { all: unset; cursor: pointer; position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; font-size: 22px; line-height: 1; color: #4b5b70; }
+.wpmap__close:hover { background: #e4e9f1; }
+.wpmap__close:focus-visible { outline: 2px solid #215caf; }
+.wpmap__panel { display: grid; gap: 8px; }
+.wpmap__panel[hidden] { display: none; }
+.wpmap__card-id { margin: 0; padding-right: 32px; font-size: 15px; font-weight: 600; }
+.wpmap__card-id b { display: inline-block; margin-right: 6px; padding: 3px 8px; border-radius: 999px; background: var(--c); color: #0b1626; font: 600 12px/1.2 var(--font-mono); }
+.wpmap__card-sum { margin: 0; font-size: 15px; line-height: 1.45; }
+.wpmap__card-h { margin: 6px 0 0; font: 500 11.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #5d6b80; }
+.wpmap__people { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wpmap__people a { display: flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; font-size: 14px; line-height: 1.3; }
+.wpmap__people a:hover b { text-decoration: underline; }
+.wpmap__people img, .wpmap__people .mini-mono { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; filter: grayscale(1); }
+.wpmap__people b { font-weight: 600; }
+.wpmap__people .muted { color: #5d6b80; }
+.wpmap__card a.link { margin-top: 4px; color: #215caf; font-weight: 600; justify-self: start; }
+/* phones: a bottom sheet */
+.wpmap__card.is-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 75vh; overflow: auto; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.wpmap__hint { display: none; margin: 8px 0 0; font-size: 12.5px; color: #9fb0c7; }
+.flow-steps li[data-step] { cursor: pointer; transition: border-color 200ms, background 200ms; }
+.flow-steps li[data-step]:hover { border-color: var(--line-strong); background: rgba(255,255,255,.04); }
+.flow-steps li[data-step].is-on { border-color: var(--delft); box-shadow: inset 0 0 0 1px var(--delft); background: color-mix(in oklab, var(--delft) 18%, transparent); }
+.flow-steps li[data-step]:focus-visible { outline: 2px solid var(--delft); outline-offset: 2px; }
+.wp3d__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: var(--t-small); color: #e6edf7; }
+.wp3d__legend li { display: flex; align-items: center; gap: 8px; }
+.wp3d__legend li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+/* below 1024 the diagram keeps a readable size and scrolls sideways */
+@media (max-width: 1023px) {
+  .wpmap__svg { width: 960px; max-width: none; }
+  .wpmap__hint { display: block; }
+}
+@media (max-width: 639px) { .wpmap__stage { padding: var(--s-3); } .wpmap__svg { width: 860px; } }
+
+/* ---------- no overlap on wide screens: a section is at least its screens tall and grows past them
+   when its content needs more room (the same rule the tablet range uses), instead of laying its
+   last rows over the next section */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+/* hero: the longer lead stays left of the 3D building on wide screens */
+@media (min-width: 1024px) {
+  .hero--scene .hero-copy { max-width: 520px; }
+  .hero--scene .hero-copy .t-lead { font-size: 17px; line-height: 1.55; }
+}
+.hero--scene .hero-facts { margin-top: var(--s-5); }
+@media (min-width: 1024px) and (max-width: 1365px) { .hero--scene .hero-copy { max-width: 450px; } }
+
+/* ---------- work packages page: a selector on the left, one card for the chosen package.
+   Without the script every card shows, stacked. */
+.wpx { display: grid; gap: var(--gutter); align-items: start; }
+.wpx__tabs { display: none; }
+.wpx__cards { display: grid; gap: var(--s-5); min-width: 0; }
+.wpx__card { border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: clip; background: var(--bg); scroll-margin-top: calc(var(--nav, 72px) + 16px); outline: none; }
+.wpx__card[hidden] { display: none; }
+.wpx__card .wp-q { max-width: none; margin: 0; border-left: 0; padding: var(--s-5) var(--s-6); background: color-mix(in oklab, var(--c) 12%, var(--bg)); border-bottom: 1px solid var(--line-strong); }
+.wpx__card .wp-q__id { color: color-mix(in oklab, var(--c) 70%, #0b1626); }
+.wpx__card .wp-q__text { font-size: clamp(19px, 1vw + 12px, 24px); line-height: 1.3; }
+.wpx__body { padding: var(--s-5) var(--s-6) var(--s-6); display: grid; gap: 12px; }
+.wpx__body > * { margin: 0; }
+.wpx__num { font: 500 12.5px/1.4 var(--font-mono); color: color-mix(in oklab, var(--c) 70%, #0b1626); }
+.wpx__title { font: var(--display-weight) clamp(24px, 1vw + 18px, 30px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+.wpx__sum { font-size: 18px; line-height: 1.45; }
+.wpx__abs { color: var(--muted); line-height: 1.6; }
+.wpx__body .t-label { margin-top: 8px; }
+.wpx__body .tasks--what { margin: 0; }
+.wpx__people { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); margin-top: 8px; }
+.wpx__people .wp-leads { margin-top: 8px; }
+.wpx__card.is-in { animation: wpx-in 280ms ease both; }
+@keyframes wpx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wpx__card.is-in { animation: none; } }
+
+.wpx--live { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); scroll-margin-top: calc(var(--nav, 72px) + 16px); }
+.wpx--live .wpx__tabs { display: grid; gap: 8px; position: sticky; top: calc(var(--nav, 72px) + 16px); }
+.wpx__tab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line); transition: background 180ms, border-color 180ms, color 180ms; }
+.wpx__tab:hover { border-color: var(--c); background: color-mix(in oklab, var(--c) 8%, transparent); }
+.wpx__tab:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.wpx__tab-n { font: 600 13px/1 var(--font-mono); color: color-mix(in oklab, var(--c) 70%, #0b1626); }
+.wpx__tab-name { font-size: var(--t-small); font-weight: 500; }
+.wpx__tab-rq { font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.wpx__tab[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #0b1626; }
+.wpx__tab[aria-selected="true"] :is(.wpx__tab-n, .wpx__tab-rq) { color: #0b1626; }
+.wpx__tab[aria-selected="true"]:is([data-wpx-tab="wp3"], [data-wpx-tab="wp4"]), .wpx__tab[aria-selected="true"]:is([data-wpx-tab="wp3"], [data-wpx-tab="wp4"]) :is(.wpx__tab-n, .wpx__tab-rq) { color: #fff; }
+/* phones and small tablets: a row of chips above the card */
+@media (max-width: 767px) {
+  .wpx--live { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .wpx--live .wpx__tabs { position: static; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .wpx__tab { flex: none; display: inline-flex; gap: 8px; padding: 9px 14px; border-radius: 999px; }
+  .wpx__card .wp-q, .wpx__body { padding: var(--s-4) var(--s-5); }
+}

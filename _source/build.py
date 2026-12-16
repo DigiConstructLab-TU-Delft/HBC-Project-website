@@ -4,7 +4,10 @@ from pathlib import Path
 from html import escape
 
 OUT = Path(__file__).parent.parent
-EMAIL = "r.soman@tudelft.nl"
+# a version from the assets' contents goes on every asset URL, so browsers fetch the new files after a rebuild
+import hashlib as _hl
+ASSET_V = _hl.sha1(b"".join(p.read_bytes() for p in sorted((OUT / "assets").glob("*.css")) + sorted((OUT / "assets").glob("*.js")) + sorted((OUT / "assets/js").glob("*.js")))).hexdigest()[:8]
+EMAIL = "d.m.hall@tudelft.nl"
 GRANT = "10.010.661"
 YEAR = "2026"
 
@@ -12,7 +15,7 @@ MARK = '<img class="hbc-mark" src="assets/brand/hbc-symbol.png" alt="" width="23
 ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
          '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
 
-NAV = [("index.html", "Project"), ("team.html", "Team"), ("work-packages.html", "Work packages"),
+NAV = [("index.html", "Project"), ("team.html", "Team"), ("work-packages.html", "Research"),
        ("join.html", "Join us"), ("news.html", "News"), ("publications.html", "Publications"), ("contact.html", "Contact")]
 FUNDERS = "Supported by the Dutch Research Council (NWO) and the Swiss National Science Foundation (SNSF)"
 
@@ -44,7 +47,7 @@ PEOPLE = {
                       focus="Blockchain and decentralised data protocols for data governance, performance-based contracts and product passports."),
     "nott": dict(name="Benjamin Nott", inst="BLANCO", role="Project partner · Founder",
                  lab="Villa Oxford LivingLab, Acquarossa", wp=["WP5"],
-                 focus="Turns research concepts into working buildings at the LivingLab in Ticino."),
+                 focus="Runs the Villa Oxford LivingLab in Ticino, where the HBC system is installed in houses people live in."),
 }
 ORDER = ["schlueter", "hoelscher", "chatzi", "soman", "hall", "sonta", "mavromatidis", "hunhevicz", "nott"]
 LOGO = {"ETH Zurich": "eth", "TU Delft": "tudelft", "EPFL": "epfl", "Empa": "empa", "BLANCO": "blanco"}
@@ -158,7 +161,7 @@ POSITIONS = [
     ("PhD position", "Human–Building Coordination and experimental validation", "schlueter", "ETH Zurich", "https://lnkd.in/e574pK93",
      "Experiments in the ETH ZCBS test cell that compare manual control, rule-based control and comfort agents with participants."),
     ("Postdoc", "Postdoctoral Researcher and Project Coordinator", "schlueter", "ETH Zurich", "https://lnkd.in/ej_wNr28",
-     "Research on integrating the project's results, together with coordinating the five work packages across the Dutch and Swiss teams."),
+     "Brings the results of the five work packages together in one system, and coordinates the Dutch and Swiss teams."),
 ]
 DEADLINE = "15 January 2027"
 
@@ -186,7 +189,7 @@ def head(title, desc, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/system.css?v={ASSET_V}">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -204,7 +207,7 @@ def head(title, desc, extra=""):
   --display-tracking-xl: -0.04em;
 }}
 </style>
-<link rel="stylesheet" href="assets/hbc.css">
+<link rel="stylesheet" href="assets/hbc.css?v={ASSET_V}">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {extra}
 </head>
@@ -266,7 +269,7 @@ def footer(close=True):
     </div>
   </div>
 </footer>
-<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/system.js?v={ASSET_V}"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 """
 
@@ -356,49 +359,182 @@ def questions():
     rows = ""
     for i, (rid, q, wps_) in enumerate(RQS):
         chips = "".join(f'<a class="rq__wp" href="work-packages.html#{w}"><b>{names[w]["n"]}</b> {names[w]["name"]}</a>' for w in wps_)
-        rows += (f'<li class="rq" style="--i:{i}"><span class="rq__id">{rid}</span><p class="rq__q">{escape(q)}</p>'
-                 f'<span class="rq__link" aria-hidden="true"><i></i></span><div class="rq__wps"><span class="sr-only">Answered in </span>{chips}</div></li>')
+        rows += (f'<li class="rq" style="--i:{i}"><div class="rq__ask"><span class="rq__id">{rid} · Question</span><p class="rq__q">{escape(q)}</p></div>'
+                 f'<span class="rq__link" aria-hidden="true"><i></i></span><div class="rq__wps"><span class="rq__id">Answered in</span>{chips}</div></li>')
     return f"""  <section class="section" id="questions" aria-labelledby="rq-h">
     <div class="wrap">
       <div class="section-head"><h2 id="rq-h">From open questions to work packages</h2>
-        <p>How can buildings become participatory systems where people and machine agents decide together, and what does that take in cognition, technology and governance? Four open questions follow from it, and each one sets the work for a package.</p></div>
+        <p>How can buildings become participatory systems where people and machine agents decide together, and what does that take in cognition, technology and governance? We split it into four questions. Each question sets the work of one package; the last is answered twice, once in the lab and once in a lived-in building.</p></div>
       <ol class="rqs" data-rqs>{rows}</ol>
     </div>
   </section>
 """
 
 
+FLOW = [
+    ("Sense", "WP2", "The building reports its state through the building management system and through its own structure: floor vibrations show how rooms are used, without cameras."),
+    ("Propose", "WP2", "Agents for comfort, air quality, daylight, energy and occupancy read the digital twin. Each proposes an action and says why."),
+    ("Speak up", "WP1", "Occupants state goals and limits by chat, dashboard or voice, and see where each agent stands."),
+    ("Decide", "WP3", "Proposals and preferences meet under agreed rules. People and agents can object; the decision and its reasons are logged."),
+    ("Act", "WP3", "The decision goes back to heating, cooling, shading and ventilation, and the loop starts again."),
+]
+
+
+def flow_steps():
+    steps = "".join(f'<li data-step="{STEP_KEYS[i]}" data-step-wp="{wp.lower()}" tabindex="0"><span class="flow-steps__n">{i + 1:02d} · {wp}</span><b>{t}</b><p>{escape(d)}</p></li>' for i, (t, wp, d) in enumerate(FLOW))
+    return f"""      <ol class="flow-steps">{steps}</ol>
+      <div class="flow-where">
+        <p><span class="flow-steps__n">WP4 · Integration</span>Steps 01 to 05 run as one loop in the ETH ZCBS test cell. Participants compare it with manual and rule-based control.</p>
+        <p><span class="flow-steps__n">WP5 · Realization</span>The loop that works in the lab moves to the Villa Oxford LivingLab, where people live with it day to day.</p>
+      </div>
+"""
+
+
+
+# ---------------------------------------------------------------- 2D diagram of how the work packages fit together
+# One colour per kind of actor: people amber, machine agents cyan, building and sensors slate,
+# deliberation violet. WP4 (ETH blue) and WP5 (green) are outlines only.
+WPCOL = dict(wp1="#f2a33a", wp2="#00a6d6", wp3="#8b6fd6", wp4="#3d7ad6", wp5="#2fb39a")
+COL = dict(human="#f2a33a", machine="#00a6d6", phys="#8fa3bf", delib="#8b6fd6", delib_l="#a993ef", eth="#215caf", calm="#2fb39a")
+STEP_KEYS = ["sense", "propose", "speak", "decide", "act"]
+
+
+def wpmap_svg(p):
+    c = COL
+    def flow(fid, d, color, n=3, dur=2.6, part="", width=2):
+        dots = "".join(f'<circle r="4.5" fill="{color}"><animateMotion dur="{dur}s" repeatCount="indefinite" begin="-{dur * i / n:.2f}s"><mpath href="#{p}-{fid}"/></animateMotion></circle>' for i in range(n))
+        return f'<path id="{p}-{fid}" d="{d}" fill="none" stroke="{color}" stroke-opacity=".45" stroke-width="{width}"/>{dots}'
+    def person(y):
+        return f'<circle cx="850" cy="{y - 24}" r="13" fill="{c["human"]}"/><rect x="834" y="{y - 7}" width="32" height="42" rx="15" fill="{c["human"]}"/>'
+    def agent(x, y, r, label, below=True):
+        t = (f'<text class="wpm-s" x="{x}" y="{y + r + 17}" text-anchor="middle">{label}</text>' if below
+             else f'<text class="wpm-m" x="{x}" y="{y + 5}" text-anchor="middle" fill="#e6f7fd">{label}</text>')
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["machine"]}" fill-opacity=".22" stroke="{c["machine"]}" stroke-width="2.5"/>{t}'
+    def house(x, y, s=1):
+        return (f'<path d="M{x - 18 * s},{y} L{x},{y - 16 * s} L{x + 18 * s},{y} V{y + 22 * s} H{x - 18 * s} Z" fill="none" stroke="{c["calm"]}" stroke-width="2" stroke-linejoin="round"/>'
+                f'<rect x="{x - 4 * s}" y="{y + 9 * s}" width="{8 * s}" height="{13 * s}" fill="#ffd89a" opacity=".8"/>')
+    def bracket(x0, x1, label, wp):
+        return (f'<g data-part="b-{wp}"><path d="M{x0},86 V78 H{x1} V86" fill="none" stroke="#9fb0c7" stroke-width="1.5"/>'
+                f'<text class="wpm-wp" x="{(x0 + x1) / 2}" y="70" text-anchor="middle">{label}</text></g>')
+    kg_pts = [(0, -20), (19, -6), (12, 16), (-12, 16), (-19, -6), (0, 0)]
+    kg = "".join(f'<line x1="{360 + a[0]}" y1="{178 + a[1]}" x2="{360 + b[0]}" y2="{178 + b[1]}" stroke="{c["machine"]}" stroke-opacity=".6"/>'
+                 for i, a in enumerate(kg_pts) for b in kg_pts[i + 1:] if (i + kg_pts.index(b)) % 2 == 1)
+    kg += "".join(f'<circle cx="{360 + x}" cy="{178 + y}" r="4" fill="{c["machine"]}"/>' for x, y in kg_pts)
+    lane = lambda x, t: f'<text class="wpm-lane" x="{x}" y="106" text-anchor="middle">{t}</text>'
+    return f"""<svg class="wpmap__svg" viewBox="0 0 1200 580" role="img" aria-labelledby="{p}-title {p}-desc">
+  <title id="{p}-title">How the five work packages fit together</title>
+  <desc id="{p}-desc">Left to right: the physical building, sensing and actuation through the building management system and the structure as a sensor, the machine agents, the deliberation layer, the interfaces and the occupants. Sensor data flows to the agents, agents send proposals and occupants send preferences to deliberation, and the agreed decision flows back through the BMS to the building. WP2 covers sensing and agents, WP3 deliberation, WP1 interfaces and occupants. WP4 integrates all of this in the ETH ZCBS lab, and the result moves to WP5, the Villa Oxford LivingLab.</desc>
+  <g data-part="frame">
+    <rect x="16" y="40" width="904" height="520" rx="24" fill="{c["eth"]}" fill-opacity=".07" stroke="{c["eth"]}" stroke-width="3"/>
+    <text class="wpm-frame" x="28" y="27">WP4 Integration · ETH ZCBS lab</text>
+  </g>
+  {bracket(172, 562, "WP2 Machine Cognition", "wp2")}{bracket(590, 640, "WP3", "wp3")}{bracket(684, 902, "WP1 Human Cognition", "wp1")}
+  <g class="wpm-lanes">{lane(95, "Building")}{lane(240, "Sensing and actuation")}{lane(445, "Machine agents")}{lane(615, "Deliberation")}{lane(726, "Interfaces")}{lane(850, "Occupants")}</g>
+  <g data-part="building">
+    <path d="M50,200 L95,164 L140,200 Z" fill="{c["phys"]}" fill-opacity=".25" stroke="{c["phys"]}" stroke-width="2" stroke-linejoin="round"/>
+    {"".join(f'<rect x="55" y="{y}" width="80" height="60" fill="{c["phys"]}" fill-opacity=".12" stroke="{c["phys"]}" stroke-width="2"/><rect x="68" y="{y + 20}" width="16" height="18" fill="{c["phys"]}" opacity=".5"/><rect x="106" y="{y + 20}" width="16" height="18" fill="{c["phys"]}" opacity=".5"/>' for y in (200, 260, 320))}
+    <line x1="36" y1="380" x2="152" y2="380" stroke="{c["phys"]}" stroke-width="2"/>
+    <text class="wpm-s" x="95" y="402" text-anchor="middle">Physical building</text>
+  </g>
+  <g data-part="sensing">
+    <rect x="185" y="170" width="110" height="110" rx="12" fill="{c["phys"]}" fill-opacity=".14" stroke="{c["phys"]}" stroke-width="2.5"/>
+    <text class="wpm-m" x="240" y="222" text-anchor="middle" fill="#e6edf7">BMS</text>
+    <text class="wpm-s" x="240" y="244" text-anchor="middle">heat, cool, shade</text>
+    <path d="M182,306 q10,-10 20,0 t20,0 t20,0 t20,0 t20,0 t20,0" fill="none" stroke="{c["phys"]}" stroke-width="1.8"/>
+    <rect x="180" y="318" width="120" height="22" rx="4" fill="{c["phys"]}" fill-opacity=".4" stroke="{c["phys"]}" stroke-width="1.5"/>
+    <text class="wpm-s" x="240" y="362" text-anchor="middle">Structure as a sensor</text>
+  </g>
+  <g data-part="agents">
+    <g stroke="{c["machine"]}" stroke-opacity=".5" stroke-width="1.5"><line x1="385" y1="270" x2="455" y2="170"/><line x1="385" y1="270" x2="535" y2="240"/><line x1="385" y1="270" x2="535" y2="330"/><line x1="385" y1="270" x2="455" y2="400"/><line x1="385" y1="270" x2="360" y2="178"/></g>
+    {kg}<text class="wpm-s" x="360" y="140" text-anchor="middle">Knowledge graph</text>
+    {agent(385, 270, 32, "Space", below=False)}{agent(455, 170, 22, "Thermal")}{agent(535, 240, 22, "Lighting")}{agent(535, 330, 22, "Occupancy")}{agent(455, 400, 22, "Energy")}
+  </g>
+  <g data-part="delib">
+    <rect x="596" y="122" width="38" height="340" rx="14" fill="{c["delib"]}" fill-opacity=".4" stroke="{c["delib_l"]}" stroke-width="2.5"/>
+    <text class="wpm-s" x="615" y="292" text-anchor="middle" fill="#efeaff" transform="rotate(-90 615 292)">people and agents meet</text>
+  </g>
+  <g data-part="interfaces">
+    <rect x="701" y="160" width="50" height="70" rx="7" fill="#0f1d33" stroke="{c["human"]}" stroke-width="2.5"/><text class="wpm-s" x="726" y="248" text-anchor="middle">Tablet</text>
+    <rect x="703" y="258" width="46" height="34" rx="5" fill="#0f1d33" stroke="{c["human"]}" stroke-width="2.5"/><circle cx="726" cy="275" r="7" fill="none" stroke="{c["human"]}" stroke-width="2"/><text class="wpm-s" x="726" y="310" text-anchor="middle">Wall panel</text>
+    <rect x="713" y="326" width="26" height="44" rx="13" fill="#0f1d33" stroke="{c["human"]}" stroke-width="2.5"/><path d="M706,360 q20,26 40,0 M726,386 v12 M714,398 h24" fill="none" stroke="{c["human"]}" stroke-width="2"/><text class="wpm-s" x="726" y="420" text-anchor="middle">Voice</text>
+  </g>
+  <g data-part="occupants">{person(195)}{person(285)}{person(375)}</g>
+  <g data-part="f-sense">
+    {flow("fs1", "M140,228 C160,226 168,226 185,226", c["phys"], 2, 1.6)}{flow("fs2", "M140,334 C158,332 166,330 180,329", c["phys"], 2, 1.6)}
+    {flow("fs3", "M295,240 C325,248 338,258 354,264", c["phys"], 2, 1.8)}{flow("fs4", "M300,322 C326,312 340,300 358,288", c["phys"], 2, 1.8)}
+  </g>
+  <g data-part="f-propose">
+    {flow("fp1", "M477,170 C530,170 560,190 596,196", c["machine"], 3, 2.4)}{flow("fp2", "M557,240 C570,240 582,242 596,244", c["machine"], 2, 1.4)}
+    {flow("fp3", "M557,330 C570,330 582,328 596,326", c["machine"], 2, 1.4)}{flow("fp4", "M477,400 C530,400 560,392 596,386", c["machine"], 3, 2.4)}
+  </g>
+  <g data-part="f-speak">
+    {flow("fk1", "M832,195 C800,195 780,195 752,195", c["human"], 2, 1.6)}{flow("fk2", "M832,280 C800,278 776,276 750,275", c["human"], 2, 1.6)}{flow("fk3", "M832,368 C800,364 770,356 740,350", c["human"], 2, 1.6)}
+    {flow("fk4", "M701,195 C670,198 652,206 634,212", c["human"], 2, 1.6)}{flow("fk5", "M703,275 C670,276 652,278 634,280", c["human"], 2, 1.6)}{flow("fk6", "M713,348 C680,348 655,350 634,352", c["human"], 2, 1.6)}
+  </g>
+  <g data-part="f-act">
+    {flow("fa1", "M615,462 V480 Q615,494 601,494 H332 Q318,494 318,480 V270 Q318,256 304,256 H295", c["delib_l"], 5, 6, width=2.5)}
+    {flow("fa2", "M185,262 C165,264 155,264 140,264", c["delib_l"], 2, 1.4, width=2.5)}
+    <text class="wpm-s" x="466" y="520" text-anchor="middle" fill="{c["delib_l"]}">The agreed decision goes back through the BMS to the building</text>
+  </g>
+  <g data-part="f-out">
+    {flow("fo", "M920,300 H962", "#5b8fe0", 2, 1.4, width=4)}<path d="M960,290 L976,300 L960,310 Z" fill="#5b8fe0"/>
+  </g>
+  <g data-part="wp5">
+    <rect x="978" y="190" width="204" height="230" rx="18" fill="{c["calm"]}" fill-opacity=".07" stroke="{c["calm"]}" stroke-width="3"/>
+    <text class="wpm-frame wpm-frame--calm" x="1080" y="228" text-anchor="middle">WP5 Realization</text>
+    {house(1035, 300, 1.1)}{house(1083, 290, 1.3)}{house(1130, 304, 1)}
+    <text class="wpm-m" x="1080" y="368" text-anchor="middle" fill="#e6edf7">Villa Oxford</text>
+    <text class="wpm-m" x="1080" y="390" text-anchor="middle" fill="#e6edf7">LivingLab</text>
+  </g>
+  <g class="wpmap__hits">
+    <g class="wpmap__hit" data-wp="wp4" style="--c:{WPCOL["wp4"]}" tabindex="0" role="button" aria-label="WP4 Integration: the ETH ZCBS lab that holds the whole loop"><rect x="16" y="8" width="160" height="552" rx="20"/><rect x="176" y="480" width="740" height="80" rx="20"/></g>
+    <g class="wpmap__hit" data-wp="wp2" style="--c:{WPCOL["wp2"]}" tabindex="0" role="button" aria-label="WP2 Machine Cognition: sensing and machine agents"><rect x="172" y="58" width="394" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp3" style="--c:{WPCOL["wp3"]}" tabindex="0" role="button" aria-label="WP3 Decision Making: deliberation"><rect x="582" y="58" width="66" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp1" style="--c:{WPCOL["wp1"]}" tabindex="0" role="button" aria-label="WP1 Human Cognition: interfaces and occupants"><rect x="680" y="58" width="226" height="420" rx="14"/></g>
+    <g class="wpmap__hit" data-wp="wp5" style="--c:{WPCOL["wp5"]}" tabindex="0" role="button" aria-label="WP5 Realization: the Villa Oxford LivingLab"><rect x="972" y="184" width="216" height="242" rx="20"/></g>
+  </g>
+</svg>"""
+
+
 def wp3d(title="How the work packages fit together", lead=None, sid="project"):
-    names = {w["id"]: w for w in WPS}
-    tags = "".join(f'<span class="wp3d__tag" data-wp-tag="{w["id"]}"><b>{w["n"]}</b> {w["name"]}</span>' for w in WPS)
-    btns = "".join(f'<button type="button" class="wp3d__btn" data-wp-btn="{w["id"]}" aria-pressed="false"><b>{w["n"]}</b> {w["name"]}</button>' for w in WPS)
+    chips = "".join(f'<button type="button" class="wpmap__chip" data-wp-btn="{w["id"]}" style="--c:{WPCOL[w["id"]]}" aria-pressed="false" aria-controls="{sid}-card"><b>{w["n"]}</b> {w["name"]}</button>' for w in WPS)
+    def person(k):
+        pic = (f'<img src="assets/people/{k}.jpg" alt="" width="36" height="36" loading="lazy">' if PEOPLE[k].get("photo", True)
+               else f'<span class="mini-mono" aria-hidden="true">{initials(PEOPLE[k]["name"])}</span>')
+        return f'<li><a href="team.html#{k}">{pic}<span><b>{escape(PEOPLE[k]["name"])}</b><br><span class="muted">{PEOPLE[k]["inst"]}</span></span></a></li>'
     panels = ""
     for w in WPS:
-        leads = " and ".join(escape(PEOPLE[k]["name"]) + f' <span class="muted">({PEOPLE[k]["inst"]})</span>' for k in w["leads"])
-        panels += (f'<div class="wp3d__panel" data-wp-panel="{w["id"]}"{"" if w["id"] == "wp2" else " hidden"}>'
-                   f'<p class="t-label">{w["n"]} · {w["name"]}</p><h3>{escape(w["short"])}</h3>'
-                   f'<p class="wp3d__leads"><span class="muted">Leads</span> {leads}</p>'
-                   + "".join(f'<p class="wp3d__leads"><span class="muted">Team</span> {escape(PEOPLE[k]["name"])} <span class="muted">({PEOPLE[k]["inst"]})</span></p>' for k in PEOPLE if w["n"] in PEOPLE[k].get("member", []))
+        team = [k for k in PEOPLE if w["n"] in PEOPLE[k].get("member", [])]
+        panels += (f'<div class="wpmap__panel" data-wp-panel="{w["id"]}" hidden>'
+                   f'<p class="wpmap__card-id" style="--c:{WPCOL[w["id"]]}"><b>{w["n"]}</b> {w["name"]}</p>'
+                   f'<p class="wpmap__card-sum">{escape(w["short"])}</p>'
+                   f'<p class="wpmap__card-h">Leads</p><ul class="wpmap__people">{"".join(person(k) for k in w["leads"])}</ul>'
+                   + (f'<p class="wpmap__card-h">Team</p><ul class="wpmap__people">{"".join(person(k) for k in team)}</ul>' if team else "")
                    + f'<a class="link" href="work-packages.html#{w["id"]}">Read {w["n"]}</a></div>')
-    lead = lead or ("Read the model from left to right. The building is sensed through its BMS and its own structure. Agents for each space, for comfort, light, occupancy and energy turn that data into proposals. "
-                    "Occupants send their preferences through interfaces. Proposals and preferences meet in deliberation, and the decision flows back to the building. The large block is WP4: everything inside it, WP1 to WP3, is integrated in the ETH lab first. From there the system moves to the LivingLab, WP5. Drag to turn the model and select a work package.")
+    lead = lead or ("WP1, WP2 and WP3 each build one part of a single decision loop. WP4 is the large block around them: it puts the parts together in the ETH lab. WP5 then runs the whole loop in a building people live in.")
     return f"""  <section class="section ground-navy" id="{sid}" aria-labelledby="{sid}-h">
     <div class="wrap">
       <div class="section-head"><h2 id="{sid}-h">{title}</h2><p>{lead}</p></div>
-      <div class="wp3d" data-wp3d>
-        <div class="wp3d__stage">
-          <canvas aria-label="Animated 3D model of the five work packages and the flows between them"></canvas>
-          <div class="wp3d__labels" aria-hidden="true">{tags}</div>
+      <div class="wp3d loopmap" data-wpmap>
+{flow_steps()}        <div class="wpmap__bar">
+          <div class="wpmap__chips" role="group" aria-label="Work packages">{chips}</div>
+          <p class="wpmap__tip">Click a work package to see who leads it.</p>
         </div>
-        <div class="wp3d__side">
-          <div class="wp3d__btns" role="group" aria-label="Work packages">{btns}</div>
-          {panels}
+        <div class="wpmap__stage">
+          <div class="wpmap__scroll">{wpmap_svg(sid)}</div>
+          <p class="wpmap__hint">Swipe sideways to see the whole loop.</p>
+          <div class="wpmap__card" id="{sid}-card" role="dialog" aria-label="Work package" tabindex="-1" hidden>
+            <button type="button" class="wpmap__close" aria-label="Close">×</button>
+            {panels}
+          </div>
         </div>
+        <ul class="wp3d__legend" aria-label="Colour key">
+          <li style="--c:{COL["human"]}">People</li><li style="--c:{COL["machine"]}">Machine agents</li><li style="--c:{COL["phys"]}">Building and sensors</li><li style="--c:{COL["delib"]}">Deliberation</li>
+        </ul>
       </div>
     </div>
   </section>
 """
-
 
 def join():
     cards = ""
@@ -419,18 +555,6 @@ def join():
     <div class="wrap">
       <div class="section-head"><h2 id="pos-h">Four open positions</h2><p>The application deadline is {DEADLINE}, and the project starts in March 2027. Each link opens the full vacancy text.</p></div>
       <div class="jobs">{cards}</div>
-    </div>
-  </section>
-  <section class="section ground-surface flow" id="colleagues" aria-labelledby="col-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="col-h">Who you will work with</h2></div>
-      <ul class="entries">
-        <li><span class="meta">TU Delft</span><div><h3>Daniel M. Hall and Ranjith Soman</h3><p>Delft, the Netherlands</p></div></li>
-        <li><span class="meta">ETH Zurich</span><div><h3>Arno Schlueter (project lead), Eleni Chatzi and Christoph Hölscher</h3><p>Zurich, Switzerland</p></div></li>
-        <li><span class="meta">EPFL</span><div><h3>Andrew Sonta</h3><p>Lausanne, Switzerland</p></div></li>
-        <li><span class="meta">Empa</span><div><h3>Jens Hunhevicz and Georgios Mavromatidis</h3><p>Dübendorf, Switzerland</p></div></li>
-        <li><span class="meta">BLANCO</span><div><h3>Benjamin Nott</h3><p>Acquarossa, Ticino</p></div></li>
-      </ul>
       <p class="muted" style="margin-top:32px">Questions about a position? Write to <a class="link" href="mailto:{EMAIL}?subject=HBC%20positions">{EMAIL}</a>.</p>
     </div>
   </section>
@@ -455,8 +579,8 @@ def home():
       <div class="hero-text">
         <div class="hero-copy">
           <p class="hero-notice"><span class="dot"></span>NWO and SNSF funded · starts March 2027 · <a href="join.html">four positions open</a></p>
-          <h1 id="hero-h">Human–Building Coordination <span class="h1-sub">Buildings that decide with the people inside</span></h1>
-          <p class="t-lead">Five institutions in Switzerland and the Netherlands turn building control into shared decisions between occupants and machine agents, tested in a lab and in a lived-in building.</p>
+          <h1 id="hero-h">Human–Building Coordination <span class="h1-sub">People and buildings, deciding together</span></h1>
+          <p class="t-lead">Today, buildings guess what occupants want. HBC lets people and intelligent agents ask, explain and agree on how a building runs, closing the gap between how buildings perform and how people live in them. We test it in the lab, then in a home.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#story">See how it works{ARROW}</a>
             <a class="btn btn--secondary" href="team.html">Meet the team</a>
@@ -492,7 +616,7 @@ def home():
             <li class="story__step" data-step="2">
               <span class="t-label">03 · Human–Building Coordination</span>
               <h3>People and building agents negotiate</h3>
-              <p>Rooms, systems and occupants each get an agent. Before the building acts, they negotiate: one proposes, another objects, and they settle on a decision with its reasons on record.</p>
+              <p>Each room and building system gets its own agent, and occupants take part through simple interfaces. Before the building acts, agents and people negotiate: one proposes, another objects, and the agreed decision is stored with the reasons behind it.</p>
               <ol class="nego" aria-label="Example negotiation">
                 <li class="nego--agent"><span>Energy agent · proposes</span>Lower room 2.1 to 21 °C to cut the afternoon peak.</li>
                 <li class="nego--human"><span>Occupant · objects</span>I am working here until 18:00 and already feel cool.</li>
@@ -542,7 +666,7 @@ def home():
 </main>
 """
     html += footer()
-    html += '<script type="module" src="assets/js/hbc.js"></script>\n</body>\n</html>\n'
+    html += f'<script type="module" src="assets/js/hbc.js?v={ASSET_V}"></script>\n</body>\n</html>\n'
     write("index.html", html)
 
 
@@ -583,51 +707,55 @@ def team():
 
 # ---------------------------------------------------------------- work packages
 def wps():
-    html = head("Work packages: HBC, Human–Building Coordination", "The five work packages of the HBC project: human cognition, machine cognition, decision making, integration and realization.")
+    html = head("Research: HBC, Human–Building Coordination", "The five work packages of the HBC project: human cognition, machine cognition, decision making, integration and realization.")
     html += nav("work-packages.html")
     html += "<main id=\"top\">\n"
-    html += page_hero("wp-h", "Work packages",
-        "How can buildings become participatory systems where people and machine agents decide together? Four open questions break this down, and five work packages answer them.",
-        "48 months · March 2027 to February 2031")
+    html += page_hero("wp-h", "Explore the research",
+        "How can buildings become participatory systems where people and machine agents decide together? Each work package below starts from the question it answers.",
+        "Research · 48 months · March 2027 to February 2031")
     html += wp3d("Five work packages, one system",
-                 "The architecture runs from the building on the left to the occupants on the right. WP2 owns sensing and the agents, WP3 deliberation and WP1 the interfaces. WP4 is the block around all of it, where the parts are integrated in the ETH lab, and WP5 takes the integrated system to the LivingLab. Select a package to see its leads and jump to its section below.", "model")
+                 "The diagram runs from the building on the left to the occupants on the right. WP2 builds the sensing and the agents, WP3 the deliberation, WP1 the interfaces. WP4 is the frame around them, where the parts are put together in the ETH lab, and WP5 takes the result to the LivingLab. Click a step or a work package to see its part of the loop and who leads it, or scroll to its section.", "model")
+    def person(k):
+        pic = (f'<img src="assets/people/{k}.jpg" alt="">' if PEOPLE[k].get("photo", True)
+               else f'<span class="mini-mono" aria-hidden="true">{initials(PEOPLE[k]["name"])}</span>')
+        return f'<a class="wp-lead" href="team.html#{k}">{pic}<span><b style="font-weight:500">{escape(PEOPLE[k]["name"])}</b><br><span class="muted">{PEOPLE[k]["inst"]}</span></span></a>'
+    tabs, cards = "", ""
     for i, wp in enumerate(WPS):
-        leads = "".join(
-            f'<a class="wp-lead" href="team.html#{k}">'
-            + (f'<img src="assets/people/{k}.jpg" alt="">' if PEOPLE[k].get("photo", True) else f'<span class="mini-mono" aria-hidden="true">{initials(PEOPLE[k]["name"])}</span>')
-            + f'<span><b style="font-weight:500">{escape(PEOPLE[k]["name"])}</b><br><span class="muted">{PEOPLE[k]["inst"]}</span></span></a>'
-            for k in wp["leads"])
-        what = "".join(f'<li>{escape(w)}</li>' for w in WHAT[wp["id"]])
+        wid = wp["id"]
+        rid, q, _ = next(r for r in RQS if wid in r[2])
+        where = {"wp4": " · in the lab", "wp5": " · in daily life"}.get(wid, "")
         members = [k for k in PEOPLE if wp["n"] in PEOPLE[k].get("member", [])]
-        team_html = ""
-        if members:
-            team_html = '<p class="t-label muted" style="margin-top:16px">Team</p><div class="wp-leads" style="margin-top:8px">' + "".join(
-                f'<a class="wp-lead" href="team.html#{k}"><img src="assets/people/{k}.jpg" alt=""><span><b style="font-weight:500">{escape(PEOPLE[k]["name"])}</b><br><span class="muted">{PEOPLE[k]["inst"]}</span></span></a>'
-                for k in members) + '</div>'
-        ground = " ground-surface" if i % 2 else ""
-        rid, q, _ = next(r for r in RQS if wp["id"] in r[2])
-        where = {"wp4": " · in the lab", "wp5": " · in daily life"}.get(wp["id"], "")
-        html += f"""  <section class="section flow{ground}" id="{wp['id']}" aria-labelledby="{wp['id']}-h">
+        what = "".join(f'<li>{escape(w)}</li>' for w in WHAT[wid])
+        tabs += (f'<button type="button" class="wpx__tab" role="tab" id="tab-{wid}" aria-controls="{wid}" aria-selected="false" tabindex="-1" data-wpx-tab="{wid}" style="--c:{WPCOL[wid]}">'
+                 f'<span class="wpx__tab-n">{wp["n"]}</span><span class="wpx__tab-name">{wp["name"]}</span><span class="wpx__tab-rq">{rid}</span></button>')
+        cards += f"""        <article class="wpx__card" id="{wid}" role="tabpanel" aria-labelledby="{wid}-h" tabindex="-1" data-wpx-panel="{wid}" style="--c:{WPCOL[wid]}">
+          <div class="wp-q"><span class="wp-q__id">{rid}{where} · The question</span><p class="wp-q__text">{escape(q)}</p></div>
+          <div class="wpx__body">
+            <p class="wpx__num">{wp['n']} · How we answer it</p>
+            <h3 class="wpx__title" id="{wid}-h">{wp['name']}</h3>
+            <p class="wpx__sum">{escape(wp['short'])}</p>
+            <p class="wpx__abs">{escape(wp['abstract'])}</p>
+            <p class="t-label muted">What happens</p>
+            <ul class="tasks tasks--what">{what}</ul>
+            <div class="wpx__people">
+              <div><p class="t-label muted">Leads</p><div class="wp-leads">{"".join(person(k) for k in wp["leads"])}</div></div>
+              {f'<div><p class="t-label muted">Team</p><div class="wp-leads">{"".join(person(k) for k in members)}</div></div>' if members else ""}
+            </div>
+          </div>
+        </article>
+"""
+    html += f"""  <section class="section flow" id="packages" aria-labelledby="packages-h">
     <div class="wrap">
-      <div class="wp-q"><span class="wp-q__id">{rid}{where}</span><p class="wp-q__text">{escape(q)}</p></div>
-      <div class="grid">
-        <div class="span-5">
-          <p class="wp-num">{wp['n']}</p>
-          <h2 id="{wp['id']}-h">{wp['name']}</h2>
-          <p class="t-lead" style="margin-top:16px">{escape(wp['short'])}</p>
-          <p style="margin-top:16px">{escape(wp['abstract'])}</p>
-          <p class="t-label muted" style="margin-top:24px">Leads</p>
-          <div class="wp-leads" style="margin-top:8px">{leads}</div>{team_html}
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-label muted">What happens</p>
-          <ul class="tasks tasks--what">{what}</ul>
-        </div>
+      <div class="section-head"><h2 id="packages-h">Each work package and the question it answers</h2><p>Pick a work package to read its research question, what we will do and who leads it.</p></div>
+      <div class="wpx" data-wpx>
+        <div class="wpx__tabs" role="tablist" aria-label="Work packages" aria-orientation="vertical">{tabs}</div>
+        <div class="wpx__cards">
+{cards}        </div>
       </div>
     </div>
   </section>
 """
-    html += "</main>\n" + footer() + '<script type="module" src="assets/js/hbc.js"></script>\n</body>\n</html>\n'
+    html += "</main>\n" + footer() + f'<script type="module" src="assets/js/hbc.js?v={ASSET_V}"></script>\n</body>\n</html>\n'
     write("work-packages.html", html)
 
 
@@ -715,14 +843,14 @@ def contact():
         <div class="hero-copy span-6">
           <p class="hero-notice">Contact</p>
           <h1 id="c-h">Contact the HBC team</h1>
-          <p class="t-lead">For questions about the project, collaborations, participant studies or thesis projects, email Ranjith Soman at TU Delft. Your message is passed to the right work package lead.</p>
+          <p class="t-lead">For questions about the project, collaborations, participant studies or thesis projects, email Daniel M. Hall at TU Delft. Your message is passed to the right work package lead.</p>
           <div class="btn-row"><a class="btn btn--primary" href="mailto:{EMAIL}?subject=HBC%20project">Email the team{ARROW}</a></div>
         </div>
         <div class="span-5 start-8">
           <div class="contact-card">
             <p class="t-label muted">Project contact</p>
             <a class="big" href="mailto:{EMAIL}">{EMAIL}</a>
-            <p class="muted" style="margin:0">Dr. Ranjith Soman, Digital Construction Lab, TU Delft</p>
+            <p class="muted" style="margin:0">Dr. Daniel M. Hall, Innovative and Industrialized Construction, TU Delft</p>
             <p class="funding" style="margin:0"><span>{FUNDERS}, grant no. {GRANT}. Runs March 2027 to February 2031.</span></p>
           </div>
         </div>

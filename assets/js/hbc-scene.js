@@ -221,8 +221,8 @@ export function mount(canvas, opts = {}) {
     const elev = mode === 'hero' ? 0.32 - py * 0.12 : 0.28 + 0.06 * Math.sin(s);
     camera.position.set(Math.sin(baseAng) * dist * Math.cos(elev), target.y + Math.sin(elev) * dist, Math.cos(baseAng) * dist * Math.cos(elev));
     const look = target.clone();
-    if (aspect > 1.2) look.x -= mode === 'hero' ? 2.6 : 2.2; // keep the building right of the words
-    if (aspect <= 1.2) look.y += mode === 'hero' ? (aspect < 0.8 ? 4.2 : 5.2) : -1.6; // phones and tablets: hero building under the words, story building above them
+    if (aspect > 1.2) look.x -= mode === 'hero' ? 4.2 : 2.2; // keep the building right of the words
+    if (aspect <= 1.2) look.y += mode === 'hero' ? (aspect < 0.8 ? 5.2 : 5.2) : -1.6; // phones and tablets: hero building under the words, story building above them
     camera.lookAt(look);
 
     hub.scale.setScalar(Math.max(0.001, central));

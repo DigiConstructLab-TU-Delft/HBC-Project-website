@@ -1,5 +1,7 @@
 // Mounts the 3D building in the hero and the scroll story, and drives the story's chapters.
-import { mount } from './hbc-scene.js';
+// the page's ?v= (the build's version) also goes on every module this file loads, so no browser keeps an old copy
+const V = new URL(import.meta.url).search;
+const { mount } = await import(`./hbc-scene.js${V}`);
 
 const heroCanvas = document.querySelector('[data-hbc-hero] canvas');
 if (heroCanvas) mount(heroCanvas, { mode: 'hero', getStage: () => 2 });
@@ -26,6 +28,10 @@ if (story) {
   read();
 }
 
-// The 3D model of the five work packages.
-const wp3d = document.querySelector('[data-wp3d]');
-if (wp3d) import('./hbc-wp3d.js').then((m) => m.mountWP(wp3d)).catch(() => wp3d.classList.add('wp3d--still'));
+// The 2D diagram of how the five work packages fit together.
+const wpmap = document.querySelector('[data-wpmap]');
+if (wpmap) import(`./hbc-wpmap.js${V}`).then((m) => m.mountMap(wpmap));
+
+// Work packages page: selector and one card at a time.
+const wpx = document.querySelector('[data-wpx]');
+if (wpx) import(`./hbc-wpx.js${V}`).then((m) => m.mountWpx(wpx));

@@ -1,0 +1,6 @@
+.agents/
+.claude/
+_archives/
+.DS_Store
+*.tgz
+*.part*

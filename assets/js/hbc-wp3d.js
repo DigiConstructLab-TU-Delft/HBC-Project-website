@@ -312,7 +312,7 @@ export function mountWP(root) {
     const still = reduced();
     const base = narrow() ? 0.62 : 0;
     yaw = base + userYaw + (auto && !still ? Math.sin(t * 0.18) * 0.1 : 0);
-    const dist = narrow() ? 50 : camera.aspect < 1.6 ? 39 : 30.5;
+    const dist = narrow() ? 56 : camera.aspect < 1.6 ? 45 : 30.5;
     camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * dist, look.y + Math.sin(pitch) * dist, look.z + Math.cos(yaw) * Math.cos(pitch) * dist);
     camera.lookAt(look);
 

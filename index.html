@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css?v=0bf7fed9">
+<link rel="stylesheet" href="assets/system.css?v=ac5ab995">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -36,7 +36,8 @@
   --display-tracking-xl: -0.04em;
 }
 </style>
-<link rel="stylesheet" href="assets/hbc.css?v=0bf7fed9">
+<link rel="stylesheet" href="assets/hbc.css?v=ac5ab995">
+<script>if(Date.now()>=Date.parse('2027-01-16T00:00:00+01:00'))document.documentElement.classList.add('jobs-closed')</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 
 </head>
@@ -49,7 +50,9 @@
       <div class="nav__item"><a class="nav__link" href="index.html" aria-current="page">Project</a></div><div class="nav__item"><a class="nav__link" href="team.html">Team</a></div><div class="nav__item"><a class="nav__link" href="work-packages.html">Research</a></div><div class="nav__item"><a class="nav__link" href="join.html">Join us</a></div><div class="nav__item"><a class="nav__link" href="news.html">News</a></div><div class="nav__item"><a class="nav__link" href="publications.html">Publications</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="contact.html">Contact the team</a>
+      <a class="nav__contact" href="contact.html">Contact</a>
+      <a class="btn btn--primary" href="join.html" data-jobs="open">Open positions</a>
+      <a class="btn btn--primary" href="contact.html" data-jobs="closed">Contact the team</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -62,12 +65,14 @@
     <div class="wrap">
       <div class="hero-text">
         <div class="hero-copy">
-          <p class="hero-notice"><span class="dot"></span>NWO and SNSF funded · starts March 2027 · <a href="join.html">four positions open</a></p>
+          <p class="hero-notice"><span class="dot"></span>NWO and SNSF funded · starts March 2027<span data-jobs="open"> · <a href="join.html">four positions open</a></span></p>
           <h1 id="hero-h">Human–Building Coordination <span class="h1-sub">People and buildings, deciding together</span></h1>
           <p class="t-lead">Today, buildings guess what occupants want. HBC lets people and intelligent agents ask, explain and agree on how a building runs, closing the gap between how buildings perform and how people live in them. We test it in the lab, then in a home.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="#story">See how it works<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="team.html">Meet the team</a>
+            <a class="btn btn--primary" href="join.html" data-jobs="open">Open positions · apply by 15 January<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#story" data-jobs="open">See how it works</a>
+            <a class="btn btn--primary" href="#story" data-jobs="closed">See how it works<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="team.html" data-jobs="closed">Meet the team</a>
           </div>
           <dl class="hero-facts">
             <div><dt>Start</dt><dd>March 2027</dd></div>
@@ -256,7 +261,7 @@
 </main>
 <footer class="footer closing" id="contact" aria-label="Footer">
   <div class="wrap">
-    <div class="closing__cta close--type">
+    <div class="closing__cta close--type" data-jobs="open">
       <div class="section-head">
         <h2 id="close-h">Work with the HBC team</h2>
         <p>Three PhD positions and a postdoc are open at TU Delft and ETH Zurich. Apply by 15 January 2027.</p>
@@ -280,8 +285,8 @@
     </div>
   </div>
 </footer>
-<script type="module" src="assets/system.js?v=0bf7fed9"></script>
+<script type="module" src="assets/system.js?v=ac5ab995"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/js/hbc.js?v=0bf7fed9"></script>
+<script type="module" src="assets/js/hbc.js?v=ac5ab995"></script>
 </body>
 </html>

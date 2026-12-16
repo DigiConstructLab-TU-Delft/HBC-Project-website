@@ -449,3 +449,34 @@ footer.closing.closing--short { height: auto; min-height: 0; }
 /* Join us: one line above the job cards */
 .jobs__lede { margin: 0 0 var(--s-5); font-size: var(--t-lead, 18px); }
 .jobs__lede strong { font-weight: 600; }
+
+/* ---- Positions open / closed: html.jobs-closed is set by a script in <head> once the deadline has passed ---- */
+html:not(.jobs-closed) [data-jobs="closed"], html.jobs-closed [data-jobs="open"] { display: none !important; }
+.nav__actions { display: flex; align-items: center; gap: var(--s-5); }
+.nav__contact { font-size: var(--t-small); color: var(--ink); text-decoration: none; }
+.nav__contact:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .nav__contact { display: none; } }
+
+/* ---- Work-package colours as text: darker on light surfaces, lighter on navy (fills and strokes keep var(--c)) ---- */
+.wpx__card .wp-q__id, .wpx__num, .wpx__tab-n { color: color-mix(in oklab, var(--c) 52%, #0b1626); }
+.rq__wps .rq__id { opacity: 1; color: color-mix(in oklab, var(--accent) 72%, #0b1626); }
+.wpmap__chip b { color: color-mix(in oklab, var(--c) 72%, #fff); }
+
+/* ---- Scroll story on short laptop screens: keep the negotiation exchange in view ---- */
+@media (min-width: 768px) and (max-height: 800px) {
+  .story__sticky > .wrap { padding-top: calc(var(--nav) + 16px); padding-bottom: 16px; }
+  .story .section-head { margin-bottom: 0; }
+  .story .section-head h2 { font-size: clamp(26px, 3vw, 34px); }
+  .story .section-head p { display: none; }
+  .story__step { padding-top: 2px; padding-bottom: 2px; }
+  .story__step h3 { font-size: 20px; margin-bottom: 4px; }
+  .story__step:not(.is-on) p, .story__step:not(.is-on) .story__figs, .story__step:not(.is-on) .nego { display: none; }
+  .story__figs { margin-top: 8px; }
+  .story__steps { gap: 10px; align-content: start; padding-top: 10px; }
+  .story__step:not(.is-on) h3 { font-size: 16px; margin: 0; }
+  .story__step .t-label { margin-bottom: 2px; }
+  .story__step p { font-size: 14px; line-height: 1.45; }
+  .story__figs b { font-size: 34px; }
+  .nego { margin-top: 10px; gap: 6px; }
+  .nego li { padding: 6px 10px; }
+}

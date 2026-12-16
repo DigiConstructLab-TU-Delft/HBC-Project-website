@@ -154,16 +154,23 @@ WHAT = {
 }
 
 POSITIONS = [
-    ("PhD position", "Human–Machine Coordination in Intelligent Buildings", "hall", "TU Delft", "https://lnkd.in/ebsum5xQ",
+    ("PhD position", "Human–Machine Coordination in Intelligent Buildings", "hall", "TU Delft", "https://careers.tudelft.nl/job/Delft-PhD-Position-Human-Machine-Coordination-in-Intelligent-Buildings-2628-CD/1379468957/",
      "How occupants and machine agents share decisions in a building, and which rules make that coordination fair and accountable."),
-    ("PhD position", "Multi-Agent Systems for Human–Building Coordination", "soman", "TU Delft", "https://lnkd.in/ehmTw_BY",
+    ("PhD position", "Multi-Agent Systems for Human–Building Coordination", "soman", "TU Delft", "https://careers.tudelft.nl/job/Delft-PhD-Position-Multi-Agent-Systems-for-Human-Building-Coordination-2628-CD/1379623057/",
      "Cognitive building agents that read a digital twin, form opinions with reasons and negotiate with the people inside."),
-    ("PhD position", "Human–Building Coordination and experimental validation", "schlueter", "ETH Zurich", "https://lnkd.in/e574pK93",
+    ("PhD position", "Human–Building Coordination and experimental validation", "schlueter", "ETH Zurich", "https://www.jobs.ethz.ch/job/view/JOPG_ethz_XhxHCHZbtiSU1t7aMX",
      "Experiments in the ETH ZCBS test cell that compare manual control, rule-based control and comfort agents with participants."),
-    ("Postdoc", "Postdoctoral Researcher and Project Coordinator", "schlueter", "ETH Zurich", "https://lnkd.in/ej_wNr28",
+    ("Postdoc", "Postdoctoral Researcher and Project Coordinator", "schlueter", "ETH Zurich", "https://www.jobs.ethz.ch/job/view/JOPG_ethz_q8Od9TRfcXasHnztUF",
      "Brings the results of the five work packages together in one system, and coordinates the Dutch and Swiss teams."),
 ]
 DEADLINE = "15 January 2027"
+# applications close at the end of the deadline day, Amsterdam time; the pages switch on their own (see JOBS_SWITCH),
+# and a rebuild after that date bakes the closed state in
+import datetime as _dt
+DEADLINE_END = "2027-01-16T00:00:00+01:00"
+DEADLINE_PASSED = _dt.datetime.now(_dt.timezone.utc) >= _dt.datetime.fromisoformat(DEADLINE_END)
+JOBS_SWITCH = ("<script>if(" + ("true" if DEADLINE_PASSED else "Date.now()>=Date.parse('" + DEADLINE_END + "')")
+               + ")document.documentElement.classList.add('jobs-closed')</script>")
 
 # ---------------------------------------------------------------- shell
 
@@ -208,6 +215,7 @@ def head(title, desc, extra=""):
 }}
 </style>
 <link rel="stylesheet" href="assets/hbc.css?v={ASSET_V}">
+{JOBS_SWITCH}
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {extra}
 </head>
@@ -228,7 +236,9 @@ def nav(current, tone=False):
       {''.join(items)}
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="contact.html">Contact the team</a>
+      <a class="nav__contact" href="contact.html">Contact</a>
+      <a class="btn btn--primary" href="join.html" data-jobs="open">Open positions</a>
+      <a class="btn btn--primary" href="contact.html" data-jobs="closed">Contact the team</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -241,7 +251,7 @@ def nav(current, tone=False):
 def footer(close=True):
     cta = ""
     if close:
-        cta = f"""    <div class="closing__cta close--type">
+        cta = f"""    <div class="closing__cta close--type" data-jobs="open">
       <div class="section-head">
         <h2 id="close-h">Work with the HBC team</h2>
         <p>Three PhD positions and a postdoc are open at TU Delft and ETH Zurich. Apply by {DEADLINE}.</p>
@@ -543,18 +553,20 @@ def join():
                   f'<h3>{escape(title)}</h3><p>{escape(what)}</p>'
                   f'<a class="job__sup" href="team.html#{sup}"><img src="assets/people/{sup}.jpg" alt="">'
                   f'<span><span class="muted">Supervisor</span><br>{escape(PEOPLE[sup]["name"])}</span></a>'
-                  f'<a class="btn btn--primary" href="{url}" target="_blank" rel="noopener">Apply for this position{ARROW}</a></article>')
+                  f'<a class="btn btn--primary" href="{url}" target="_blank" rel="noopener" data-jobs="open">Apply on the {"TU Delft" if "tudelft" in url else "ETH Zurich"} site{ARROW}<span class="sr-only"> (opens in a new tab)</span></a></article>')
     html = head("Join the team: HBC, Human–Building Coordination", "Four open positions in the HBC project: three PhDs and a postdoc at TU Delft and ETH Zurich. Apply by 15 January 2027.")
     html += nav("join.html")
     html += "<main id=\"top\">\n"
     html += page_hero("join-h", "Join the team",
-        "Four positions are open in Human–Building Coordination, a Dutch–Swiss project funded by NWO and SNSF. "
+        '<span data-jobs="open">Four positions are open</span><span data-jobs="closed">We recruited for four positions</span> in Human–Building Coordination, a Dutch–Swiss project funded by NWO and SNSF. '
+        
         "You'll study how people and intelligent buildings decide together, with TU Delft, ETH Zurich, EPFL, Empa and BLANCO.",
-        f"Apply by {DEADLINE} · start March 2027")
+        f'<span data-jobs="open">Apply by {DEADLINE} · start March 2027</span><span data-jobs="closed">Applications closed · start March 2027</span>')
     html += f"""  <section class="section flow" id="positions" aria-labelledby="pos-h">
     <div class="wrap">
       <h2 id="pos-h" class="sr-only">Open positions</h2>
-      <p class="jobs__lede">Apply by <strong>{DEADLINE}</strong>. The project starts in March 2027.</p>
+      <p class="jobs__lede" data-jobs="open">Apply by <strong>{DEADLINE}</strong>. The project starts in March 2027.</p>
+      <p class="jobs__lede" data-jobs="closed"><strong>Applications closed on {DEADLINE}.</strong> New positions will be posted here.</p>
       <div class="jobs">{cards}</div>
       <p class="muted" style="margin-top:32px">Questions about a position? Write to <a class="link" href="mailto:{EMAIL}?subject=HBC%20positions">{EMAIL}</a>.</p>
     </div>
@@ -579,12 +591,14 @@ def home():
     <div class="wrap">
       <div class="hero-text">
         <div class="hero-copy">
-          <p class="hero-notice"><span class="dot"></span>NWO and SNSF funded · starts March 2027 · <a href="join.html">four positions open</a></p>
+          <p class="hero-notice"><span class="dot"></span>NWO and SNSF funded · starts March 2027<span data-jobs="open"> · <a href="join.html">four positions open</a></span></p>
           <h1 id="hero-h">Human–Building Coordination <span class="h1-sub">People and buildings, deciding together</span></h1>
           <p class="t-lead">Today, buildings guess what occupants want. HBC lets people and intelligent agents ask, explain and agree on how a building runs, closing the gap between how buildings perform and how people live in them. We test it in the lab, then in a home.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="#story">See how it works{ARROW}</a>
-            <a class="btn btn--secondary" href="team.html">Meet the team</a>
+            <a class="btn btn--primary" href="join.html" data-jobs="open">Open positions · apply by 15 January{ARROW}</a>
+            <a class="btn btn--secondary" href="#story" data-jobs="open">See how it works</a>
+            <a class="btn btn--primary" href="#story" data-jobs="closed">See how it works{ARROW}</a>
+            <a class="btn btn--secondary" href="team.html" data-jobs="closed">Meet the team</a>
           </div>
           <dl class="hero-facts">
             <div><dt>Start</dt><dd>March 2027</dd></div>
